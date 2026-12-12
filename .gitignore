@@ -1,0 +1,6 @@
+node_modules/
+audit-output/
+audit-motion/
+.DS_Store
+Thumbs.db
+*.log

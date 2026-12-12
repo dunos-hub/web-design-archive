@@ -1,0 +1,31 @@
+{
+  "surface": false,
+  "stage": "#sequence",
+  "canvas": "#field",
+  "phaseReadout": "#phase-number",
+  "reducedScroll": true,
+  "reverseScroll": true,
+  "respectReducedMotion": true,
+  "mobilePhase": {"selector": "[data-progress=\"1\"]", "readout": "100", "selected": "[aria-pressed=\"true\"][data-actor]", "detail": ".actor-detail"},
+  "phases": [
+    {"selector": "[data-progress=\"0\"]", "readout": "000"},
+    {"selector": "[data-progress=\"0.5\"]", "readout": "050"},
+    {"selector": "[data-progress=\"1\"]", "readout": "100"}
+  ],
+  "pointerPhase": "[data-progress=\"1\"]",
+  "pointerElement": "#actor-compose",
+  "pointerFractions": [[0.35,0.25],[0.55,0.35],[0.7,0.65],[0.82,0.45]],
+  "pathSelector": "#field path",
+  "continuity": {
+    "elements": "[data-actor]",
+    "paths": "#field path",
+    "pathCount": 48,
+    "rapid": ["[data-actor=\"observe\"]", "[data-actor=\"deliver\"]"],
+    "selectedElement": "#stage",
+    "selectedAttribute": "data-selected",
+    "expectedSelected": "deliver",
+    "reset": "#reset-button"
+  },
+  "noJavaScript": {"content": "#actors .actor", "detail": ".actor-detail", "minimum": 4, "hiddenControls": ".scene-controls, .motion-button, .playground"},
+  "mobile": {"width": 390, "height": 844, "deviceScaleFactor": 2}
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-motion="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ece9e1">
+  <meta name="description" content="RELAY 是一个纯 HTML、CSS、SVG 的连续动效实验。同一组对象和 48 条曲线在集合、关系路径与聚焦工作区之间连续变化。">
+  <title>RELAY — 让关系动起来</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="sequence" id="sequence" aria-label="连续转场实验">
+      <div class="stage" id="stage" data-phase="collection" data-selected="compose" data-settled="false">
+        <header class="topbar">
+          <a class="brand" href="#sequence" aria-label="RELAY 回到实验起点"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span>RELAY<span class="brand-edition">/ 连续系统实验 01</span></a>
+          <div class="top-actions">
+            <a href="#method">实现思路 <span aria-hidden="true">↘</span></a>
+            <button class="motion-button" id="motion-button" type="button"><span class="motion-dot" aria-hidden="true"></span><span id="motion-label">动效 关</span></button>
+          </div>
+        </header>
+
+        <div class="intro" id="intro">
+          <p class="eyebrow">AN EXPERIMENT IN CONTINUITY</p>
+          <h1>让关系<br><em>动起来。</em></h1>
+          <p class="lead">四个阶段，一条连续的路径。<br>没有换图，没有页面跳转。<br>让同一组对象，重新组织彼此的关系。</p>
+        </div>
+
+        <svg class="field" id="field" aria-hidden="true"></svg>
+
+        <div class="actors" id="actors" aria-label="选择一个阶段展开">
+          <article class="actor" id="actor-observe" data-actor="observe" data-index="0"  aria-label="聚焦观察阶段">
+            <span class="actor-number">01 / OBSERVE</span>
+            <h2 class="actor-title">观察</h2>
+            <p class="actor-summary">先看见事物，<br>再看见它与其他事物的联系。</p>
+            <p class="actor-detail">从独立的元素开始。保留身份，才能理解接下来每一次变化。</p>
+            <span class="actor-metric">12 条输入路径 <b aria-hidden="true">↗</b></span>
+          </article>
+          <article class="actor" id="actor-compose" data-actor="compose" data-index="1"  aria-pressed="true" aria-label="聚焦编排阶段">
+            <span class="actor-number">02 / COMPOSE</span>
+            <h2 class="actor-title">编排</h2>
+            <p class="actor-summary">不是移动所有东西，<br>而是改变它们之间的秩序。</p>
+            <p class="actor-detail">同一个进度驱动物件、连接、文字与背景。局部输入改变曲线的路径。</p>
+            <span class="actor-metric">12 条输入路径 <b aria-hidden="true">↗</b></span>
+          </article>
+          <article class="actor" id="actor-focus" data-actor="focus" data-index="2"  aria-label="聚焦聚焦阶段">
+            <span class="actor-number">03 / FOCUS</span>
+            <h2 class="actor-title">聚焦</h2>
+            <p class="actor-summary">选中不是消失与重现，<br>而是让角色发生转换。</p>
+            <p class="actor-detail">一个对象接管工作区，其余对象退到导航轨。你仍然知道自己从哪里来。</p>
+            <span class="actor-metric">12 条输入路径 <b aria-hidden="true">↗</b></span>
+          </article>
+          <article class="actor" id="actor-deliver" data-actor="deliver" data-index="3"  aria-label="聚焦交付阶段">
+            <span class="actor-number">04 / DELIVER</span>
+            <h2 class="actor-title">交付</h2>
+            <p class="actor-summary">动效的终点不是炫技，<br>是一个可以使用的稳定状态。</p>
+            <p class="actor-detail">阅读、操作、反向返回。离开转场之后，内容和行动仍然完整。</p>
+            <span class="actor-metric">12 条输入路径 <b aria-hidden="true">↗</b></span>
+          </article>
+        </div>
+
+        <aside class="scene-note" aria-live="polite">
+          <span class="scene-note-index" id="scene-index">01</span>
+          <div><strong id="scene-title">元素，各就其位。</strong><p id="scene-description">每个对象都有自己的身份与输入。</p></div>
+        </aside>
+
+        <footer class="scene-controls">
+          <div class="phase-buttons" role="group" aria-label="直接切换场景">
+            <button type="button" data-progress="0" aria-pressed="true"><span>01</span>集合</button>
+            <button type="button" data-progress="0.5"><span>02</span>关系</button>
+            <button type="button" data-progress="1"><span>03</span>聚焦</button>
+          </div>
+          <div class="progress-readout"><span id="phase-number">000</span><span class="progress-track" aria-hidden="true"><i id="progress-fill"></i></span><span class="progress-total">100</span></div>
+          <button class="reset-button" id="reset-button" type="button">回到起点 <span aria-hidden="true">↺</span><kbd>Esc</kbd></button>
+        </footer>
+        <p class="scroll-invitation" id="scroll-invitation"><span aria-hidden="true">↓</span> 滚动，改写空间</p>
+      </div>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><p class="eyebrow">THE MECHANISM, NOT A TEMPLATE</p><h2 id="method-title">可复用的是规则。<br>不是这张皮。</h2></div>
+      <div class="method-intro"><p>这是一个动效机制实验，不是商业网站模板。主角不是某张图片，也不是某个三维模型，而是<strong>同一个对象如何获得新的角色</strong>。</p><p>点击任一阶段，让它接管工作区。聚焦后移动指针，改变 48 条曲线的几何路径；连续点击不同阶段，最后一次选择会接管前一段转场。</p><a class="text-link" href="#sequence">回到场上试一试 <span aria-hidden="true">↑</span></a></div>
+      <div class="principles">
+        <article><span>01 / IDENTITY</span><h3>对象不消失</h3><p>四张卡片始终是原来的四个 DOM 节点。48 条曲线也只创建一次。变化的是空间、连接与职责，不是用两份内容互相替换。</p></article>
+        <article><span>02 / RELATION</span><h3>变化有关系</h3><p>集合展示独立身份，路径展示阶段联系，聚焦展示当前选择。颜色与透明度只是辅助，位置、尺寸和路径才负责叙事。</p></article>
+        <article><span>03 / HANDOFF</span><h3>场景有交接</h3><p>滚动控制全局进度，指针控制局部曲率，点击控制选中身份。三个输入各有职责，不会把整页变成一段不可打断的影片。</p></article>
+        <article><span>04 / INTENT</span><h3>操作可中断</h3><p>反向滚动沿原关系返回；快速选择以最后一次为准；Escape 回到集合。关闭动效后，仍可手动切换并阅读所有内容。</p></article>
+      </div>
+    </section>
+
+    <section class="playground" aria-labelledby="playground-title">
+      <div><p class="eyebrow">TAKE CONTROL</p><h2 id="playground-title">不必慢慢滚。<br>直接改变意图。</h2></div>
+      <div class="playground-controls">
+        <p>选择一个对象，回到聚焦场景：</p>
+        <div class="selection-buttons" role="group" aria-label="选择聚焦对象">
+          <button type="button" data-select="observe"><span>01</span>观察 <b aria-hidden="true">↗</b></button>
+          <button type="button" data-select="compose"><span>02</span>编排 <b aria-hidden="true">↗</b></button>
+          <button type="button" data-select="focus"><span>03</span>聚焦 <b aria-hidden="true">↗</b></button>
+          <button type="button" data-select="deliver"><span>04</span>交付 <b aria-hidden="true">↗</b></button>
+        </div>
+        <div class="export-row"><button id="download-button" type="button">下载当前场景 <span aria-hidden="true">↓</span></button><p>真实 JSON：包含当前选择、进度、对象几何和全部曲线路径。</p></div>
+        <p class="action-status" id="action-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="constraints" aria-label="实验边界">
+      <p>HTML / CSS / SVG <span>无图片 · 无 WebGL · 无依赖</span></p>
+      <p>技术原型，审美未评定。<br>这套机制不等于所有网页的固定答案。</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span>RELAY — MOTION MECHANISM STUDY</span><a href="#sequence">TOP ↑</a></footer>
+</body>
+</html>

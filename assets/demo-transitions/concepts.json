@@ -1,0 +1,82 @@
+{
+  "mode": "signature",
+  "projectType": "experiment",
+  "brief": "Create an original motion-only study of how four workflow objects preserve identity while their relationships and responsibilities change. No photography, textures, 3D or third-party assets.",
+  "concepts": [
+    {
+      "name": "RELAY / 关系接力",
+      "metaphor": "A group of collaborators rearranges around the current task, while the same threads reconnect their roles.",
+      "contentReason": "A workflow has distinct members, sequential dependencies and a current focus; these three facts can become three continuous spatial states.",
+      "driver": ["native scroll", "selection", "pointer position"],
+      "states": [
+        {"name": "collection", "visual": "Four independent objects in a balanced collection, each with its own bundle of paths."},
+        {"name": "relationship", "visual": "The same objects become a sequence and the same paths explain their connections."},
+        {"name": "workspace", "visual": "One object becomes the workspace, the others become a dock, and all 48 paths reorganize inside the selected object."}
+      ],
+      "continuity": "Four DOM articles and 48 SVG paths are created once; their IDs and object identities survive every handoff.",
+      "surprise": "The decorative-looking bundles become the actual structure of the next scene instead of disappearing.",
+      "inputResponse": "Scroll controls global progress, pointer changes curvature, selection transfers workspace ownership.",
+      "fallback": "Stable manually selectable states preserve text, relationships, selection and JSON export without animation.",
+      "performance": "Only four rectangles and 48 cubic paths update while input is active; rendering stops when settled.",
+      "signature": {
+        "protagonist": "Four stable objects and their shared paths",
+        "sharedState": "0 collection → 0.5 relationship → 1 workspace; a separate selected identity controls ownership",
+        "geometry": "Actual rectangles and cubic control points interpolate between coordinate systems",
+        "typography": "Titles and summaries re-index with their object and resolve into a readable focused workspace",
+        "input": "Scroll controls phase, pointer changes curvature, click chooses the protagonist",
+        "keyFrames": ["Balanced collection", "Connected sequence", "Selected workspace with a navigation dock"]
+      },
+      "scores": {"relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2}
+    },
+    {
+      "name": "EVIDENCE / 证据换位",
+      "metaphor": "Claims and their evidence exchange positions until the reason for a conclusion becomes the central reading path.",
+      "contentReason": "The four stages are not only ordered; each produces evidence needed by the next, so the relationship can be explained by exchanging claim and proof positions.",
+      "driver": ["scroll", "keyboard selection", "comparison slider"],
+      "states": [
+        {"name": "questions", "visual": "Four questions arranged around a central unresolved statement."},
+        {"name": "evidence", "visual": "Each question lends its relevant detail to a shared evidence column."},
+        {"name": "conclusion", "visual": "The selected question becomes the conclusion's annotation while the remaining claims form a secondary index."}
+      ],
+      "continuity": "The same question and evidence labels exchange alignment and reading order without losing their original IDs.",
+      "surprise": "The central question becomes the answer's margin note instead of expanding into a conventional detail card.",
+      "inputResponse": "Selection changes which evidence supplies the central statement; comparison input controls alignment.",
+      "fallback": "A two-column semantic list pairs every claim with its evidence and keeps all links reachable.",
+      "performance": "DOM geometry and a small set of SVG leader lines; no continuous rendering at rest.",
+      "signature": {
+        "protagonist": "The relationship between a question and its evidence",
+        "sharedState": "Question → paired evidence → annotated conclusion",
+        "geometry": "Labels exchange axes, leader lines reroute and reading order changes",
+        "typography": "A claim becomes a margin annotation, not just a larger heading",
+        "input": "Selection decides which claim and evidence exchange positions",
+        "keyFrames": ["Open question", "Paired evidence", "Annotated conclusion"]
+      },
+      "scores": {"relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2}
+    },
+    {
+      "name": "SYNTAX / 语句分流",
+      "metaphor": "A sentence about a process separates into its actions, then reunites around the visitor's chosen action.",
+      "contentReason": "Observe, compose, focus and deliver are verbs with a meaningful sequence; their grammatical role can become navigation rather than an external label.",
+      "driver": ["scroll", "word selection", "keyboard"],
+      "states": [
+        {"name": "sentence", "visual": "Four verbs form one readable sentence with measured spaces between them."},
+        {"name": "clauses", "visual": "The sentence separates into meaningful clauses, each carrying one stage's explanation."},
+        {"name": "action", "visual": "The chosen verb becomes a real action control while the other verbs form a readable breadcrumb."}
+      ],
+      "continuity": "Original words remain semantic text, with one accessible sentence retained for assistive technology.",
+      "surprise": "The sentence's punctuation becomes the route between its clauses and finally the selected action's boundary.",
+      "inputResponse": "Choosing a verb changes the sentence's structure and the available action, not merely its color.",
+      "fallback": "The complete sentence and four ordinary action links remain readable in source order.",
+      "performance": "A bounded number of word and punctuation rectangles; no canvas or text rasterization.",
+      "signature": {
+        "protagonist": "Four verbs in one sentence",
+        "sharedState": "Sentence → clauses → action",
+        "geometry": "Word measure, punctuation position and clause alignment change",
+        "typography": "Text itself is the navigation and the action",
+        "input": "Word selection changes the grammatical and functional structure",
+        "keyFrames": ["Complete sentence", "Separated clauses", "Chosen verb becomes action"]
+      },
+      "scores": {"relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 1}
+    }
+  ]
+}

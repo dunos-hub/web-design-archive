@@ -1,0 +1,30 @@
+{
+  "id": "relay-shared-relationships",
+  "protagonist": "Four stable workflow objects and one set of 48 SVG paths",
+  "stateDriver": "native scroll progress, with direct phase and selection controls",
+  "states": [
+    {"id": "collection", "at": 0, "changes": ["grid", "position", "size", "path-d"]},
+    {"id": "relationship", "at": 0.5, "changes": ["order", "position", "size", "path-d"]},
+    {"id": "workspace", "at": 1, "changes": ["layout", "position", "size", "path-d", "detail"]}
+  ],
+  "continuity": [
+    {"selector": "[data-actor]", "from": "collection", "to": "relationship", "properties": ["x", "y", "width", "height", "path-d"]},
+    {"selector": "[data-actor], #field path", "from": "relationship", "to": "workspace", "properties": ["x", "y", "width", "height", "path-d"]}
+  ],
+  "input": {
+    "scroll": "Native scroll drives the global progress; reverse uses the same spatial relationships.",
+    "pointer": "Pointer position changes the curvature of the selected object's shared SVG paths.",
+    "click": "Selection chooses which stable object owns the workspace; the others form a navigation rail.",
+    "keyboard": "Tab and Enter select objects; Escape returns to collection; direct phase controls never require scrolling."
+  },
+  "cancellation": {
+    "strategy": "latest-intent-wins with time-based damping from current geometry",
+    "returnPath": "Escape or reset restores collection and sensible focus without losing object identity.",
+    "cleanup": ["requestAnimationFrame", "pointer target", "temporary focus", "download object URL"]
+  },
+  "reducedMotion": {
+    "staticState": "collection",
+    "manualControls": true,
+    "preserves": ["all summaries", "selected details", "phase navigation", "object selection", "SVG relationships", "JSON download"]
+  }
+}

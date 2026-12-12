@@ -1,0 +1,36 @@
+{
+  "page": "index.html",
+  "story": [
+    {"purpose": "建立稳定对象", "content": "观察、编排、聚焦、交付四个有明确含义的工作流对象", "visual": "具有独立身份的集合格局与每组十二条曲线"},
+    {"purpose": "揭示阶段关系", "content": "相同的对象按工作流建立联系，不再只是独立卡片", "visual": "对象重排为关系路径，同一组 SVG 曲线重新连接"},
+    {"purpose": "完成角色交接", "content": "选中的对象成为工作区，其余对象成为导航轨", "visual": "同一节点扩展，48 条路径进入选中对象并形成可操作矢量场"},
+    {"purpose": "验证真实输入", "content": "滚动、指针、快速选择、Escape、触摸与减少动态各有明确结果", "visual": "正向与反向连续变化，最后一次选择获胜，静态状态仍可阅读与操作"},
+    {"purpose": "解释并保存机制", "content": "说明身份、关系、交接与意图，而不是把示例当作通用模板", "visual": "实现原则、对象选择与真实场景 JSON 下载"}
+  ],
+  "assets": [
+    {"source": "original", "subject": "四个稳定 DOM 对象和 48 条连续 SVG 曲线", "file": "app.js", "rights": "原创代码，MIT；无第三方媒体、字体或框架", "evidence": "已查看桌面首屏、中间态、聚焦态与手机聚焦帧；曲线由真实路径控制点构成", "reviewed": true},
+    {"source": "original", "subject": "聚焦工作区真实浏览器帧", "file": "preview-focus.png", "rights": "原创示例的真实 Chromium 截图", "evidence": "已检查文字、路径、导航轨与页面背景的关系；仅作技术证据，不代表审美通过", "reviewed": true},
+    {"source": "original", "subject": "移动端聚焦构图真实浏览器帧", "file": "preview-mobile.png", "rights": "原创示例的真实 Chromium 触摸视口截图", "evidence": "已检查路径与说明的间距、对象导航和无横向溢出；未宣称真实手机性能验证", "reviewed": true}
+  ],
+  "actions": [
+    {"type": "navigate", "label": "进入连续转场", "target": "#sequence"},
+    {"type": "navigate", "label": "阅读实现原则", "target": "#method"},
+    {"type": "select", "label": "选择工作区对象", "target": "[data-actor]"},
+    {"type": "control", "label": "切换动效", "target": "#motion-button"},
+    {"type": "control", "label": "回到集合", "target": "#reset-button"},
+    {"type": "download", "label": "下载真实场景几何与路径", "target": "relay-compose-workspace.json"}
+  ],
+  "review": {
+    "technical": "verified",
+    "technicalEvidence": [
+      "surface-audit 最终配置 23/23：三个阶段、身份、几何、指针、快速输入、重置、反向滚动、减少动态、触摸、无 JavaScript、长任务和异常",
+      "桌面与移动端关键帧实际查看；独立 Chromium 与内置前台浏览器均到达 000 / 050 / 100",
+      "真实浏览器点击下载 relay-compose-workspace (1).json，读取确认四个对象、48 条路径和统一场景坐标",
+      "motion-map 结构检查通过，检查器正反测试 7/7，公开版与安装版 npm test 均通过"
+    ],
+    "aesthetic": "pending",
+    "originality": "pending",
+    "content": "verified",
+    "evidence": ["preview.png", "preview-focus.png", "preview-mobile.png"]
+  }
+}

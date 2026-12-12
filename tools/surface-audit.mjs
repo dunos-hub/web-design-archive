@@ -36,8 +36,20 @@ async function evaluate(expression, sid) {
   return result.result?.value;
 }
 const selector = value => JSON.stringify(value);
-const canvasData = sid => evaluate(`document.querySelector(${selector(scene.canvas)}).toDataURL()`, sid);
+async function canvasData(sid) {
+  if (scene.surface) return evaluate(`document.querySelector(${selector(scene.canvas)}).toDataURL()`, sid);
+  const result = await send('Page.captureScreenshot', { format: 'png', fromSurface: true }, sid);
+  return result.data;
+}
 const readout = sid => scene.phaseReadout ? evaluate(`document.querySelector(${selector(scene.phaseReadout)})?.textContent`, sid) : null;
+async function waitFor(expression, sid, timeout = 3000) {
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    if (await evaluate(expression, sid)) return true;
+    await sleep(60);
+  }
+  return false;
+}
 async function capture(sid, count, delay = 70) {
   for (let i = 0; i < count; i++) {
     const result = await send('Page.captureScreenshot', { format: 'png', fromSurface: true }, sid);
@@ -82,14 +94,29 @@ try {
     check('shared surface has WebGL', webgl.present && webgl.webgl, webgl);
   }
   await capture(sid, 12);
+  if (scene.continuity) {
+    const identity = await evaluate(`(()=>{const c=${JSON.stringify(scene.continuity)};window.__continuity={nodes:[...document.querySelectorAll(c.elements)],paths:[...document.querySelectorAll(c.paths)],frames:[]};return {nodes:window.__continuity.nodes.length,paths:window.__continuity.paths.length}})()`, sid);
+    check('shared elements and paths exist', identity.nodes > 0 && identity.paths === (scene.continuity.pathCount || identity.paths), identity);
+  }
   for (const phase of scene.phases) {
     await evaluate(`document.querySelector(${selector(phase.selector)}).click();true`, sid);
     await capture(sid, 14);
     const value = await readout(sid);
     if (scene.phaseReadout) check(`phase reaches ${phase.readout}`, value === phase.readout, { expected: phase.readout, actual: value });
     await shot(`phase-${phase.readout || 'state'}.png`, sid);
+    if (scene.continuity) await evaluate(`(()=>{const c=${JSON.stringify(scene.continuity)};window.__continuity.frames.push(window.__continuity.nodes.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}}));return true})()`, sid);
+  }
+  if (scene.continuity) {
+    const continuity = await evaluate(`(()=>{const c=window.__continuity;const identity=c.nodes.every((el,i)=>el===document.querySelectorAll(${selector(scene.continuity.elements)})[i])&&c.paths.every((el,i)=>el===document.querySelectorAll(${selector(scene.continuity.paths)})[i]);const changed=(a,b)=>a&&b&&a.some((r,i)=>Math.abs(r.x-b[i].x)+Math.abs(r.y-b[i].y)+Math.abs(r.width-b[i].width)+Math.abs(r.height-b[i].height)>20);return {identity,frames:c.frames,collectionToRelationship:changed(c.frames[0],c.frames[1]),relationshipToWorkspace:changed(c.frames[1],c.frames[2]),uniqueIds:new Set([...document.querySelectorAll('[id]')].map(el=>el.id)).size===document.querySelectorAll('[id]').length}})()`, sid);
+    check('same DOM and SVG identities survive every phase', continuity.identity && continuity.uniqueIds, continuity);
+    check('each handoff changes geometry, not only opacity', continuity.collectionToRelationship && continuity.relationshipToWorkspace, { collectionToRelationship: continuity.collectionToRelationship, relationshipToWorkspace: continuity.relationshipToWorkspace });
   }
   await evaluate(`document.querySelector(${selector(scene.phases[0].selector)}).click();true`, sid);
+  if (scene.pointerPhase) {
+    await evaluate(`document.querySelector(${selector(scene.pointerPhase)}).click();true`, sid);
+    await sleep(1000);
+  }
+  if (scene.pointerTarget) await evaluate(`document.querySelector(${selector(scene.pointerTarget)}).scrollIntoView({behavior:'instant',block:'start'});true`, sid);
   await sleep(1200);
   if (scene.contextRestore) {
     const supported = await evaluate(`(()=>{const gl=document.querySelector(${selector(scene.canvas)}).getContext('webgl');const extension=gl.getExtension('WEBGL_lose_context');if(!extension)return false;window.__restoreSurfaceContext=()=>extension.restoreContext();extension.loseContext();return true;})()`, sid);
@@ -103,23 +130,43 @@ try {
     }
   }
   const beforePointer = await canvasData(sid);
-  for (const [x, y] of scene.pointerPoints || [[720, 450]]) {
+  const beforePath = scene.pathSelector ? await evaluate(`document.querySelector(${selector(scene.pathSelector)}).getAttribute('d')`, sid) : null;
+  const pointerPoints = scene.pointerElement ? await evaluate(`(()=>{const r=document.querySelector(${selector(scene.pointerElement)}).getBoundingClientRect();return (${JSON.stringify(scene.pointerFractions || [[0.5,0.5]])}).map(([x,y])=>[r.x+r.width*x,r.y+r.height*y])})()`, sid) : scene.pointerPoints || [[720, 450]];
+  for (const [x, y] of pointerPoints) {
     await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, pointerType: 'mouse' }, sid);
     await sleep(100);
   }
   await capture(sid, 12);
   const afterPointer = await canvasData(sid);
-  check('pointer deforms the rendered surface', beforePointer !== afterPointer, { before: beforePointer.length, after: afterPointer.length });
+  const afterPath = scene.pathSelector ? await evaluate(`document.querySelector(${selector(scene.pathSelector)}).getAttribute('d')`, sid) : null;
+  const pointerDiagnostics = await evaluate(`({style:document.querySelector(${selector(scene.canvas)})?.style.transform,media:matchMedia('(hover:hover) and (pointer:fine)').matches})`, sid);
+  check('pointer deforms the rendered surface', beforePointer !== afterPointer && (!scene.pathSelector || beforePath !== afterPath), { before: beforePointer.length, after: afterPointer.length, beforePath, afterPath, pointerDiagnostics });
   await shot('pointer.png', sid);
-  const png = Buffer.from(afterPointer.split(',')[1], 'base64').subarray(0, 8).toString('hex');
+  if (scene.continuity?.rapid) {
+    for (const target of scene.continuity.rapid) {
+      await evaluate(`document.querySelector(${selector(target)}).click();true`, sid);
+      await sleep(45);
+    }
+    await sleep(1000);
+    const c = scene.continuity;
+    const selected = await evaluate(`document.querySelector(${selector(c.selectedElement)}).getAttribute(${selector(c.selectedAttribute)})`, sid);
+    check('rapid input honors the latest intent', selected === c.expectedSelected, { expected: c.expectedSelected, actual: selected });
+    await evaluate(`document.querySelector(${selector(c.reset)}).click();true`, sid);
+    await sleep(1000);
+    const restored = await evaluate(`({value:document.querySelector(${selector(c.selectedElement)}).getAttribute(${selector(c.selectedAttribute)}),focus:document.activeElement===document.querySelector(${selector(c.reset)}),readout:document.querySelector(${selector(scene.phaseReadout)})?.textContent})`, sid);
+    check('reset restores collection and focus', restored.focus && restored.readout === scene.phases[0].readout, restored);
+  }
+  const encodedImage = afterPointer.includes(',') ? afterPointer.split(',')[1] : afterPointer;
+  const png = Buffer.from(encodedImage, 'base64').subarray(0, 8).toString('hex');
   check('canvas exports PNG pixels', png === '89504e470d0a1a0a', png);
   if (scene.about) {
     await evaluate(`document.querySelector(${selector(scene.about.open)}).click();true`, sid);
-    await sleep(100);
-    const opened = await evaluate(`document.querySelector(${selector(scene.about.dialog)}).open`, sid);
+    const opened = await waitFor(`document.querySelector(${selector(scene.about.dialog)}).open`, sid);
+    await sleep(500);
     await shot('about.png', sid);
     await evaluate(`document.querySelector(${selector(scene.about.close)}).click();true`, sid);
-    const closed = await evaluate(`!document.querySelector(${selector(scene.about.dialog)}).open`, sid);
+    const closed = await waitFor(`!document.querySelector(${selector(scene.about.dialog)}).open`, sid);
+    await sleep(350);
     check('information dialog opens and closes', opened && closed, { opened, closed });
     await capture(sid, 4);
   }
@@ -133,11 +180,25 @@ try {
   if (scene.phaseReadout) check('scroll reaches the final state', lastReadout === lastPhase.readout, { expected: lastPhase.readout, actual: lastReadout });
   const settled = await evaluate(`(async()=>{const a=${scene.meter ? `document.querySelector(${selector(scene.meter)}).style.transform` : `document.querySelector(${selector(scene.phaseReadout)}).textContent`};await new Promise(r=>setTimeout(r,300));const b=${scene.meter ? `document.querySelector(${selector(scene.meter)}).style.transform` : `document.querySelector(${selector(scene.phaseReadout)}).textContent`};return {before:a,after:b}})()`, sid);
   check('scroll animation settles', settled.before === settled.after, settled);
+  if (scene.reverseScroll) {
+    const steps = Array.isArray(scene.reverseScroll) ? scene.reverseScroll : [0.5, 0].map(progress => ({ progress, readout: scene.phases[Math.round(progress * (scene.phases.length - 1))].readout }));
+    for (const step of steps) {
+      await evaluate(`(()=>{const s=document.querySelector(${selector(scene.stage)});scrollTo({top:s.offsetTop+(s.offsetHeight-innerHeight)*${step.progress},behavior:'instant'});return true})()`, sid);
+      await sleep(1000);
+      const actual = await readout(sid);
+      check(`reverse scroll reaches ${step.readout}`, actual === step.readout, { expected: step.readout, actual });
+      await shot(`reverse-${step.readout}.png`, sid);
+    }
+  }
   const offUrl = new URL(url);
   offUrl.searchParams.set('motion', 'off');
   await send('Page.navigate', { url: offUrl.href }, sid);
   await sleep(800);
-  const off = await evaluate(`(async()=>{const a=document.querySelector(${selector(scene.canvas)}).toDataURL();await new Promise(r=>setTimeout(r,300));const b=document.querySelector(${selector(scene.canvas)}).toDataURL();return {motion:document.documentElement.dataset.motion,height:document.querySelector(${selector(scene.stage)}).offsetHeight,viewport:innerHeight,stable:a===b};})()`, sid);
+  const firstFrame = await canvasData(sid);
+  await sleep(300);
+  const secondFrame = await canvasData(sid);
+  const off = await evaluate(`({motion:document.documentElement.dataset.motion,height:document.querySelector(${selector(scene.stage)}).offsetHeight,viewport:innerHeight})`, sid);
+  off.stable = firstFrame === secondFrame;
   check('motion off freezes rendering', off.motion === 'off' && off.stable, off);
   if (scene.reducedScroll) check('motion off removes long scroll', off.height <= off.viewport + 1, off);
   await evaluate(`document.querySelector(${selector(scene.phases[1].selector)}).click();true`, sid);
@@ -153,6 +214,39 @@ try {
   const dimensions = await evaluate('({width:innerWidth,scrollWidth:document.documentElement.scrollWidth})', sid);
   check('mobile has no horizontal overflow', dimensions.scrollWidth <= dimensions.width + 1, dimensions);
   await shot('mobile.png', sid);
+  if (scene.mobilePhase) {
+    await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 }, sid);
+    await evaluate(`document.querySelector(${selector(scene.mobilePhase.selector)}).scrollIntoView({behavior:'instant',block:'center'});true`, sid);
+    await sleep(150);
+    const point = await evaluate(`(()=>{const r=document.querySelector(${selector(scene.mobilePhase.selector)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`, sid);
+    await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: point.x, y: point.y }] }, sid);
+    await sleep(50);
+    await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }, sid);
+    await sleep(700);
+    const mobileState = await evaluate(`(()=>{const selected=document.querySelector(${selector(scene.mobilePhase.selected)});return {readout:document.querySelector(${selector(scene.phaseReadout)})?.textContent,selected:selected?.getAttribute('aria-label'),detailVisible:selected?.querySelector(${selector(scene.mobilePhase.detail)})?.getAttribute('aria-hidden')==='false',width:innerWidth,scrollWidth:document.documentElement.scrollWidth}})()`, sid);
+    check('touch changes to a complete stable state', mobileState.readout === scene.mobilePhase.readout && mobileState.detailVisible && mobileState.scrollWidth <= mobileState.width + 1, mobileState);
+    await evaluate(`scrollTo({top:document.querySelector(${selector(scene.stage)}).offsetTop+innerHeight*.35,behavior:'instant'});true`, sid);
+    await sleep(150);
+    await shot('mobile-phase.png', sid);
+  }
+  if (scene.respectReducedMotion) {
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }, sid);
+    const preferenceUrl = new URL(url);
+    preferenceUrl.searchParams.delete('motion');
+    await send('Page.navigate', { url: preferenceUrl.href }, sid);
+    await sleep(700);
+    const preference = await evaluate(`({motion:document.documentElement.dataset.motion,content:document.querySelectorAll('main p').length,controls:document.querySelectorAll('button').length})`, sid);
+    check('system reduced-motion preference has a useful default', preference.motion === 'off' && preference.content > 0 && preference.controls > 0, preference);
+  }
+  if (scene.noJavaScript) {
+    await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false }, sid);
+    await send('Emulation.setScriptExecutionDisabled', { value: true }, sid);
+    await send('Page.navigate', { url }, sid);
+    await sleep(600);
+    const fallback = await evaluate(`(()=>{const c=${JSON.stringify(scene.noJavaScript)};const items=[...document.querySelectorAll(c.content)];const details=items.map(el=>el.querySelector(c.detail));const controls=[...document.querySelectorAll(c.hiddenControls)];return {count:items.length,readable:items.every(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).display!=='none'}),details:details.every(el=>el&&getComputedStyle(el).opacity==='1'),controlsHidden:controls.every(el=>getComputedStyle(el).display==='none'),width:innerWidth,scrollWidth:document.documentElement.scrollWidth}})()`, sid);
+    check('no-JavaScript presentation keeps content, not fake controls', fallback.count >= scene.noJavaScript.minimum && fallback.readable && fallback.details && fallback.controlsHidden && fallback.scrollWidth <= fallback.width + 1, fallback);
+    await shot('no-javascript.png', sid);
+  }
   check('no main-thread stall over 200ms', longtasks.every(duration => duration <= 200), longtasks);
   check('no runtime exceptions', exceptions.length === 0, exceptions);
   const video = path.join(out, 'motion.mp4');

@@ -113,6 +113,7 @@ Reject or revise the direction when any of these is true:
 - Reduced motion removes information, controls or the ability to reach a stable state.
 - A large dependency, scroll hijack or long loading sequence is introduced without a content reason.
 - The work depends on the reference site's recognizable combination of palette, typography, layout and signature mechanism.
+- A technical demo is presented as world-class, user-approved or a complete commercial-site example without a separate aesthetic and business review.
 
 Passing automated checks cannot rescue a generic concept.
 
@@ -140,6 +141,8 @@ Read only the references relevant to the current prototype; do not turn them int
 ## Local examples
 
 ### Shared WebGL surface
+
+**FOLD is a rendering probe, not an approved visual benchmark.** It verifies shared geometry, typographic texture deformation, lighting, input, reversal and context recovery. It is not a complete commercial-site example and must not be presented as proof of world-class aesthetics. Do not reuse its acid palette, condensed display font or folding motif as a default answer.
 
 `assets/demo-fold/` is an original example of a typographic poster carried by one three-dimensional mesh. Pointer input bends the surface; scroll moves it from plane to crease to roll. The typography and guides share the same geometry, lighting and return path.
 
@@ -185,4 +188,4 @@ The surface audit accepts a scene description rather than assuming a particular 
 
 Automated download directories and headless user-activation behavior can differ. Verify a real download once through an actual browser click and inspect the resulting file; do not treat a generated blob URL as proof that a file was saved.
 
-Passing checks proves technical behavior, not aesthetic quality. Always inspect the actual first, middle and final frames and operate the interaction yourself.
+Passing checks proves technical behavior, not aesthetic quality. Always inspect the actual first, middle and final frames and operate the interaction yourself. Record `technical validation` and `aesthetic acceptance` separately. If the user does not approve the result, do not describe it as a finished design or promote the prototype to a benchmark.

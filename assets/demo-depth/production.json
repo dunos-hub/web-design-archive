@@ -1,0 +1,38 @@
+{
+  "page": "index.html",
+  "story": [
+    {"purpose": "建立视觉主角", "content": "一个字不只承载语言，也可以承载一个世界", "visual": "巨型 MOVE 字标与作为字母 O 的嵌套视口"},
+    {"purpose": "进入关系层", "content": "起点、过程和结果之间不是硬切，而是连续关系", "visual": "相机进入字母内部的关系图"},
+    {"purpose": "进入机制层", "content": "转场包含输入、状态、路径、参数与稳定终点", "visual": "相机进入关系图内部的可操作工作区"},
+    {"purpose": "退出到内容层", "content": "运动最终交还给内容索引和真实选择", "visual": "同一相机从工作区退出到新的内容索引"},
+    {"purpose": "亲手验证机制", "content": "文字角色重排、整页共享元素交接和连续参数三个实验", "visual": "全屏可操作实验室，支持键盘、取消与减少动态"},
+    {"purpose": "保存与复用方法", "content": "把运动命题、状态和当前几何保存为真实文件", "visual": "运动命题复制与真实 JSON 下载"}
+  ],
+  "assets": [
+    {"source": "original", "subject": "嵌套 typographic SVG 世界与四个连续场景", "file": "app.js", "rights": "原创代码，MIT；无图片、三维、外部字体或框架", "evidence": "已检查首屏、关系、工作区、索引、反向滚动与移动端关键帧；矢量文字在嵌套缩放中保持清晰", "reviewed": true},
+    {"source": "original", "subject": "连续参数实验真实浏览器帧", "file": "preview-lab.png", "rights": "原创示例的 Chromium 截图", "evidence": "已检查 092 参数对应的路径、节点、场景色彩与真实滑杆状态", "reviewed": true},
+    {"source": "original", "subject": "手机场景交接真实触摸视口帧", "file": "preview-mobile.png", "rights": "原创示例的 Chromium 触摸视口截图", "evidence": "已检查标题换行、说明文字、返回入口和场景框架；未宣称真实手机性能验证", "reviewed": true}
+  ],
+  "actions": [
+    {"type": "navigate", "label": "进入语义缩放", "target": "#depth"},
+    {"type": "navigate", "label": "进入三个实验", "target": "#chapters"},
+    {"type": "navigate", "label": "阅读运动方法", "target": "#method"},
+    {"type": "dialog", "label": "打开与关闭全屏实验", "target": "#lab-dialog"},
+    {"type": "download", "label": "下载当前运动地图", "target": "depth-motion-map.json"},
+    {"type": "download", "label": "保存当前连续参数", "target": "depth-parameters.json"}
+  ],
+  "review": {
+    "technical": "verified",
+    "technicalEvidence": [
+      "surface-audit 26/26：四个阶段、节点与路径身份、真实指针、快速阶段切换、正反向、弹窗、减少动态、手机触摸、无 JavaScript、长任务与运行时检查",
+      "interaction-audit 13/14：字序身份、场景交接、快速导航、Escape、触摸拖动与关闭、键盘参数、长任务和异常通过；只有自动下载未通过",
+      "自动下载在 Chrome 与 Edge 的 CDP 测试中均被取消；最小无弹窗 Data URL / Blob 对照页也复现，归类为当前测试环境限制，不宣称自动下载通过",
+      "内置浏览器最终版实际下载 depth-parameters (1).json 并读取，确认 q=1、真实控制点与路径；下载链接位于活动 dialog 内",
+      "桌面与移动端关键帧实际查看；快速内部导航使用同一 DOM 标题的连续位移，不再被 View Transition 覆盖层截获"
+    ],
+    "aesthetic": "pending",
+    "originality": "pending",
+    "content": "verified",
+    "evidence": ["preview.png", "preview-lab.png", "preview-mobile.png"]
+  }
+}

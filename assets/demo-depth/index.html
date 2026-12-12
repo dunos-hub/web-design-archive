@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN" data-motion="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae1">
+  <meta name="description" content="DEPTH 深入一层：一场纯 HTML、CSS、SVG 的连续运动实验。进入字母内部，穿过关系与机制，再亲手改变文字、场景和参数。">
+  <title>DEPTH — 深入一层</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="depth" id="depth" aria-labelledby="page-title">
+      <h1 class="sr-only" id="page-title">DEPTH 深入一层：进入一个字，发现一套运动系统</h1>
+      <p class="sr-only">滚动让同一台相机从 MOVE 的字母 O 进入关系图，再进入转场工作区，最后退出到新的内容索引。也可以使用四个阶段按钮直接访问所有内容。</p>
+      <div class="depth-stage" id="depth-stage" data-tone="light" data-phase="letter" data-settled="false">
+        <svg class="world-svg" id="world-svg" viewBox="0 0 1440 900" aria-hidden="true">
+          <g id="camera" data-persistent>
+            <g id="world" data-persistent>
+              <rect x="-1800" y="-1400" width="7600" height="4200" fill="#eeeae1"></rect>
+              <g id="hero-letters" fill="#19171c" font-family="Arial, sans-serif" font-weight="700" letter-spacing="-25">
+                <text x="85" y="607" font-size="350">M</text>
+                <text x="907" y="607" font-size="350">VE</text>
+              </g>
+              <g id="hero-notes" fill="#19171c">
+                <text x="64" y="164" font-family="Arial, sans-serif" font-size="14" letter-spacing="3">A SEMANTIC ZOOM EXPERIMENT</text>
+                <text x="64" y="760" font-family="Georgia, 'Songti SC', serif" font-size="53" font-style="italic">字里之间，另有世界。</text>
+                <text x="1160" y="770" font-family="Arial, sans-serif" font-size="13" letter-spacing="2">SCROLL TO ENTER ↓</text>
+              </g>
+
+              <g id="letter-portal" data-persistent transform="translate(720 430)">
+                <g id="relationship" transform="scale(.12)">
+                  <rect x="-720" y="-450" width="1440" height="900" fill="#d8cfee"></rect>
+                  <g id="relation-typography" fill="#1d1926">
+                    <text x="-610" y="-323" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">02 / EVERYTHING IS RELATIONAL</text>
+                    <text x="-600" y="-28" font-family="'Songti SC', serif" font-size="150">起点</text>
+                    <text x="320" y="-28" font-family="'Songti SC', serif" font-size="150">结果</text>
+                    <text x="-580" y="-140" font-family="Arial, sans-serif" font-size="13" letter-spacing="3">ORIGIN</text>
+                    <text x="354" y="-140" font-family="Arial, sans-serif" font-size="13" letter-spacing="3">OUTCOME</text>
+                    <text x="-610" y="342" font-family="Georgia, 'Songti SC', serif" font-size="38" font-style="italic">不要跳过关系，直接进入结果。</text>
+                    <text x="463" y="383" font-family="Arial, sans-serif" font-size="12" letter-spacing="2">KEEP THE THREAD</text>
+                  </g>
+                  <path id="relation-path" data-persistent d="M-330 42 C-260 -100 -165 -98 -90 0 M90 0 C165 98 240 100 330 42" fill="none" stroke="#7351c8" stroke-width="5" stroke-linecap="round"></path>
+                  <g id="relation-frame" data-persistent>
+                    <g id="mechanism" transform="scale(.125)">
+                      <rect x="-720" y="-450" width="1440" height="900" fill="#1d1826"></rect>
+                      <g fill="#f3eee5">
+                        <text x="-620" y="-325" font-family="Arial, sans-serif" font-size="16" letter-spacing="4" fill="#b5a8c7">03 / INSIDE THE TRANSITION</text>
+                        <text x="-620" y="-185" font-family="'Songti SC', serif" font-size="78">不是换页，</text>
+                        <text x="-620" y="-79" font-family="'Songti SC', serif" font-size="78">是角色交换。</text>
+                        <text x="-575" y="38" font-family="Arial, sans-serif" font-size="13" letter-spacing="3" fill="#b5a8c7">INPUT</text>
+                        <text x="-76" y="38" font-family="Arial, sans-serif" font-size="13" letter-spacing="3" fill="#b5a8c7">PROCESS</text>
+                        <text x="432" y="38" font-family="Arial, sans-serif" font-size="13" letter-spacing="3" fill="#b5a8c7">ACTION</text>
+                        <text id="workspace-state" x="-620" y="389" font-family="Arial, sans-serif" font-size="15" letter-spacing="2" fill="#b5a8c7">PROCESS / 050</text>
+                        <text x="366" y="389" font-family="Arial, sans-serif" font-size="13" letter-spacing="2" fill="#b5a8c7">ONE SHARED STATE</text>
+                      </g>
+                      <path id="intent-path" data-persistent d="M-500 130 C-250 -110 180 -110 480 130" fill="none" stroke="#d5a4ed" stroke-width="5" stroke-linecap="round"></path>
+                      <g id="intent-origin" transform="translate(-500 130)"><circle r="16" fill="#f3eee5"></circle><circle r="5" fill="#1d1826"></circle></g>
+                      <g id="intent-middle" transform="translate(0 -15)"><rect x="-19" y="-19" width="38" height="38" fill="#d5a4ed" transform="rotate(45)"></rect></g>
+                      <g id="intent-end" transform="translate(480 130)"><circle r="17" fill="none" stroke="#f3eee5" stroke-width="3"></circle><path d="M-6-9L8 0L-6 9" fill="none" stroke="#f3eee5" stroke-width="2"></path></g>
+                      <path d="M-620 294H620" stroke="#62536f" stroke-width="1"></path>
+                      <g fill="#b5a8c7" font-family="Arial, sans-serif" font-size="12"><text x="-620" y="325">000</text><text x="-22" y="325">050</text><text x="583" y="325">100</text></g>
+                      <g id="intent-marker" transform="translate(0 294)"><path d="M-7-7L7-7L0 7Z" fill="#d5a4ed"></path></g>
+                    </g>
+                    <rect x="-90" y="-110" width="180" height="220" fill="none" stroke="#7351c8" stroke-width="3"></rect>
+                    <text id="relation-frame-label" x="-47" y="-139" font-family="Arial, sans-serif" font-size="14" letter-spacing="2" fill="#7351c8">PROCESS</text>
+                  </g>
+                </g>
+                <rect id="letter-outline" x="-90" y="-160" width="180" height="320" rx="90" fill="none" stroke="#19171c" stroke-width="3"></rect>
+                <text id="letter-caption" x="-29" y="20" font-family="Arial, sans-serif" font-size="13" letter-spacing="3" fill="#19171c">ENTER</text>
+              </g>
+
+              <g id="index-world" transform="translate(3000 450)">
+                <rect x="-720" y="-450" width="1440" height="900" fill="#eeeae1"></rect>
+                <text x="250" y="300" font-family="Arial, sans-serif" font-size="430" font-weight="700" letter-spacing="-35" fill="#ded4ee">04</text>
+                <g fill="#1c1922">
+                  <text x="-610" y="-322" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">04 / RETURN TO CONTENT</text>
+                  <text x="-615" y="-150" font-family="'Songti SC', serif" font-size="104">从机制，</text>
+                  <text x="-615" y="-17" font-family="'Songti SC', serif" font-size="104">回到内容。</text>
+                  <text x="-606" y="93" font-family="Georgia, 'Songti SC', serif" font-size="33" font-style="italic">看懂一次变化，再亲手改变它。</text>
+                  <text x="-604" y="174" font-family="Arial, sans-serif" font-size="17" letter-spacing="2">字序重排 / 场景交接 / 连续参数</text>
+                  <text x="-604" y="352" font-family="Arial, sans-serif" font-size="15" letter-spacing="3">CONTINUE TO THE LABORATORIES ↓</text>
+                </g>
+                <path d="M-605 235H250" stroke="#9b8cb6" stroke-width="1"></path>
+                <path d="M215 227L231 235L215 243" fill="none" stroke="#7351c8" stroke-width="2"></path>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <header class="topbar">
+          <a class="brand" href="#depth" aria-label="DEPTH 回到起点">DEPTH<span>/ 深入一层</span></a>
+          <nav class="top-links" aria-label="页面导航"><a href="#chapters">三个实验</a><a href="#method">运动方法</a><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false"><i aria-hidden="true"></i><span id="motion-label">动效 关</span></button></nav>
+        </header>
+
+        <div class="mobile-title" aria-hidden="true"><span>SEMANTIC ZOOM</span><strong>MOVE</strong><p>字里之间，另有世界。</p></div>
+        <aside class="phase-caption" aria-live="polite" aria-hidden="false"><span id="phase-kicker">01 / THE LETTER</span><h2 id="phase-title">一个字，是一个入口。</h2><p id="phase-description">不是翻到下一页，而是进入当前这一层。</p></aside>
+        <a class="skip-link" href="#chapters">跳过地图，直接实验 <span aria-hidden="true">↓</span></a>
+
+        <footer class="scene-controls">
+          <div class="phase-buttons" role="group" aria-label="语义缩放阶段">
+            <button type="button" data-progress="0" aria-pressed="true"><span>01</span>字面</button>
+            <button type="button" data-progress="0.34" aria-pressed="false"><span>02</span>关系</button>
+            <button type="button" data-progress="0.68" aria-pressed="false"><span>03</span>机制</button>
+            <button type="button" data-progress="1" aria-pressed="false"><span>04</span>索引</button>
+          </div>
+          <label class="intent-control" id="intent-control" for="intent-range"><span>过程</span><input id="intent-range" type="range" min="0" max="100" value="50" aria-label="调整主场景的过程参数"><output id="intent-output" for="intent-range">050</output></label>
+          <div class="scene-progress"><span id="phase-number">000</span><i aria-hidden="true"><b id="phase-meter"></b></i><span>100</span><button id="reset-button" type="button" title="回到字面">↺ <span class="sr-only">回到字面</span></button></div>
+        </footer>
+      </div>
+    </section>
+
+    <section class="chapters" id="chapters" aria-labelledby="chapters-title">
+      <header class="section-intro"><div><p class="eyebrow">THE LIVE LABORATORIES</p><h2 id="chapters-title">别只看变化。<br>亲手改变它。</h2></div><p>三个完整实验，分别让文字、场景和参数成为主角。点击进入全屏工作区，快速切换也不会丢失返回路径。</p></header>
+      <div class="chapter-list">
+        <article class="chapter" data-chapter="syntax">
+          <span class="chapter-number">01</span><div class="chapter-heading"><p>TYPOGRAPHY AS A SYSTEM</p><h3 class="chapter-title">字序重排</h3></div><p class="chapter-description">选一个词成为主语。不是让它变色，而是让整句话重新组织自己的含义。</p><button class="chapter-open" type="button" data-open-lab="syntax" aria-label="进入字序重排实验">进入实验 <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="chapter" data-chapter="handoff">
+          <span class="chapter-number">02</span><div class="chapter-heading"><p>A SCENE, NOT A PAGE TURN</p><h3 class="chapter-title">场景交接</h3></div><p class="chapter-description">索引让出空间，详情接管画面。返回时，同一个对象把你带回原来的位置。</p><button class="chapter-open" type="button" data-open-lab="handoff" aria-label="进入场景交接实验">进入实验 <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="chapter" data-chapter="parameters">
+          <span class="chapter-number">03</span><div class="chapter-heading"><p>INPUT BECOMES GEOMETRY</p><h3 class="chapter-title">连续参数</h3></div><p class="chapter-description">拖动一个真实参数，让路径、位置、色彩和读数一起改变。结果可以保存。</p><button class="chapter-open" type="button" data-open-lab="parameters" aria-label="进入连续参数实验">进入实验 <span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+      <p class="chapter-footnote">ENTER 进入 / ESC 返回 / 减少动态时保留全部操作</p>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="method-title">
+      <header class="method-header"><p class="eyebrow">TAKE THE RULES, NOT THE SKIN</p><h2 id="method-title">别复制这一幕。<br>带走这套规则。</h2><p>这不是一个商业机构的虚构宣传页，而是一份可以亲手验证的运动系统演示。真正可复用的是对象如何连续变化，而不是字体、紫色或缩放比例。</p></header>
+      <div class="method-grid">
+        <article><span>01 / PROTAGONIST</span><h3>先找到主角</h3><p>主角可以是一个字、一条关系、一个组件或整个页面。它必须在转场之后仍然能被辨认，而不是换一张图假装连续。</p></article>
+        <article><span>02 / SHARED STATE</span><h3>共用同一状态</h3><p>位置、尺寸、路径、色彩和阅读顺序应当由同一个过程驱动。不要让每个区块各自计时，再把它叫作整页转场。</p></article>
+        <article><span>03 / REAL INPUT</span><h3>让输入有意义</h3><p>滚动决定进入哪一层，选择决定谁成为主角，参数决定路径如何形成。用户不只是负责播放和等待。</p></article>
+        <article><span>04 / WAY BACK</span><h3>把返回也设计好</h3><p>反向滚动、快速选择、Escape、触摸和减少动态都是正常路径。效果停住以后，内容与行动仍然完整。</p></article>
+      </div>
+      <div class="formula-block"><p>一个可以带走的运动命题</p><blockquote id="formula-text">当访客输入时，让同一个主角经过可理解的关系变化，成为新的状态，并揭示下一步行动。</blockquote><div class="formula-actions"><button id="copy-formula" type="button">复制运动命题 <span aria-hidden="true">↗</span></button><button id="download-map" type="button">下载演示地图 <span aria-hidden="true">↓</span></button></div><p id="action-status" class="action-status" role="status" aria-live="polite"></p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>DEPTH — A MOTION SYSTEM SHOWCASE</span><span>HTML / CSS / SVG · 无图片 / 无 3D / 无依赖</span><a href="#depth">回到入口 ↑</a></footer>
+
+  <dialog class="lab-dialog" id="lab-dialog" aria-labelledby="lab-title" data-lab="syntax">
+    <div class="lab-shell">
+      <header class="lab-topbar"><span class="lab-brand">DEPTH / LIVE LAB</span><nav class="lab-nav" aria-label="切换实验"><button type="button" data-lab-nav="syntax" aria-pressed="true">01 字序</button><button type="button" data-lab-nav="handoff" aria-pressed="false">02 交接</button><button type="button" data-lab-nav="parameters" aria-pressed="false">03 参数</button></nav><button id="lab-close" class="lab-close" type="button" aria-label="关闭实验">关闭 <span aria-hidden="true">×</span><kbd>Esc</kbd></button></header>
+      <div class="lab-heading"><p id="lab-kicker">01 / TYPOGRAPHY AS A SYSTEM</p><h2 id="lab-title">字序重排</h2><p id="lab-description">选一个词成为主语，让整句话重新组织。</p></div>
+
+      <section class="lab-panel syntax-panel" id="panel-syntax" aria-label="字序重排实验">
+        <p class="lab-instruction">点击一个词，让它成为句子的新起点。</p>
+        <div class="sentence" id="sentence" aria-label="可重排的句子">
+          <span data-token="prefix">让</span><button type="button" data-word="input" data-token="input" aria-pressed="true">输入</button><span data-token="connector-a">驱动</span><button type="button" data-word="state" data-token="state" aria-pressed="false">状态</button><span data-token="connector-b">，最终</span><button type="button" data-word="action" data-token="action" aria-pressed="false">行动</button><span data-token="suffix">。</span>
+        </div>
+        <div class="syntax-note"><span id="syntax-role">当前主语 / 输入</span><p id="syntax-explanation">输入不是触发一段影片，而是决定状态如何改变。</p></div>
+        <p class="sr-only" id="syntax-status" aria-live="polite">让输入驱动状态，最终行动。</p>
+        <div class="word-legend"><span><i></i>词的身份不变</span><span>句子的结构改变</span><span>含义随角色改变</span></div>
+      </section>
+
+      <section class="lab-panel handoff-panel" id="panel-handoff" aria-label="场景交接实验" hidden>
+        <div class="handoff-space" id="handoff-space" data-active="observe" data-mode="index">
+          <div class="handoff-nav" id="handoff-nav" role="group" aria-label="选择场景对象">
+            <button type="button" data-handoff="observe" aria-pressed="true"><span>01</span>观察</button>
+            <button type="button" data-handoff="relation" aria-pressed="false"><span>02</span>连接</button>
+            <button type="button" data-handoff="action" aria-pressed="false"><span>03</span>行动</button>
+          </div>
+          <div class="handoff-frame" id="handoff-frame">
+            <p id="handoff-eyebrow">01 / OBSERVE</p><h3 id="handoff-detail-title">先保留身份。</h3><p id="handoff-copy">在改变空间之前，先知道哪个对象不能丢失。连续的起点不是一张截图，而是一个明确的对象。</p><span id="handoff-index-label">INDEX / 选择一个对象</span><div class="handoff-glyph" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <button class="handoff-back" id="handoff-back" type="button">← 返回索引</button>
+        </div>
+      </section>
+
+      <section class="lab-panel parameters-panel" id="panel-parameters" aria-label="连续参数实验" hidden>
+        <div class="parameter-stage" id="parameter-stage">
+          <svg id="parameter-field" viewBox="0 0 1000 480" aria-label="由过程参数控制的矢量关系图" role="img">
+            <path id="parameter-grid" d="M80 80H920M80 240H920M80 400H920" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1"></path>
+            <path id="parameter-path" d="M80 240C310 40 670 440 920 240" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+            <g id="parameter-origin" transform="translate(80 240)"><circle r="10" fill="currentColor"></circle><text x="0" y="-33" text-anchor="start" fill="currentColor" font-size="20">输入</text></g>
+            <g id="parameter-outcome" transform="translate(920 240)"><rect x="-9" y="-9" width="18" height="18" fill="currentColor"></rect><text x="0" y="-33" text-anchor="end" fill="currentColor" font-size="20">行动</text></g>
+            <g id="parameter-traveller" transform="translate(500 240)"><circle r="17" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M-6-7L6 0L-6 7" fill="none" stroke="currentColor" stroke-width="2"></path></g>
+          </svg>
+          <div class="parameter-readout"><span>ONE PARAMETER / MANY ROLES</span><strong id="parameter-big-number">050</strong><p id="parameter-description">路径、位置与色彩共享同一个输入。</p></div>
+        </div>
+        <div class="parameter-controls"><label for="parameter-range">过程强度 <input id="parameter-range" type="range" min="0" max="100" value="50"><output id="parameter-output" for="parameter-range">050</output></label><button id="download-parameters" type="button">保存当前参数 <span aria-hidden="true">↓</span></button></div>
+      </section>
+      <footer class="lab-footer"><span id="lab-footer-note">文字不是标签，文字本身就是场景。</span><a href="#method" id="lab-method-link">查看运动方法 ↘</a></footer>
+    </div>
+  </dialog>
+</body>
+</html>

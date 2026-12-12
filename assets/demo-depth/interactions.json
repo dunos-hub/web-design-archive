@@ -1,0 +1,38 @@
+{
+  "open": "[data-open-lab=\"syntax\"]",
+  "dialog": "#lab-dialog",
+  "close": "#lab-close",
+  "source": "[data-open-lab=\"parameters\"]",
+  "words": {
+    "identity": "[data-token]",
+    "identityAttribute": "data-token",
+    "first": "[data-word=\"state\"]",
+    "last": "[data-word=\"action\"]",
+    "order": ["prefix","action","connector-a","state","connector-b","input","suffix"]
+  },
+  "handoff": {
+    "navigate": "[data-lab-nav=\"handoff\"]",
+    "panel": "#panel-handoff",
+    "frame": "#handoff-frame",
+    "first": "[data-handoff=\"observe\"]",
+    "last": "[data-handoff=\"action\"]",
+    "modeElement": "#handoff-space",
+    "modeAttribute": "data-mode",
+    "back": "#handoff-back"
+  },
+  "parameters": {
+    "navigate": "[data-lab-nav=\"parameters\"]",
+    "panel": "#panel-parameters",
+    "range": "#parameter-range",
+    "path": "#parameter-path",
+    "pointerTarget": "#parameter-field",
+    "target": 92,
+    "output": "#parameter-output",
+    "download": "#download-parameters",
+    "downloadFile": "depth-parameters.json",
+    "downloadExpected": {"q": 0.92}
+  },
+  "rapid": ["[data-lab-nav=\"syntax\"]","[data-lab-nav=\"parameters\"]"],
+  "active": {"selector":"#lab-dialog","attribute":"data-lab","value":"parameters"},
+  "mobile": {"width":390,"height":844,"deviceScaleFactor":2}
+}

@@ -1,0 +1,33 @@
+{
+  "surface": false,
+  "stage": "#depth",
+  "canvas": "#world-svg",
+  "phaseReadout": "#phase-number",
+  "reducedScroll": true,
+  "phases": [
+    {"selector": "[data-progress=\"0\"]", "readout": "000"},
+    {"selector": "[data-progress=\"0.34\"]", "readout": "034"},
+    {"selector": "[data-progress=\"0.68\"]", "readout": "068"},
+    {"selector": "[data-progress=\"1\"]", "readout": "100"}
+  ],
+  "pointerPhase": "[data-progress=\"0.34\"]",
+  "pointerElement": "#depth-stage",
+  "pointerFractions": [[0.3,0.3],[0.65,0.5],[0.8,0.7]],
+  "pathSelector": "#relation-path",
+  "continuity": {
+    "elements": "[data-persistent]",
+    "paths": "#relation-path, #intent-path",
+    "pathCount": 2,
+    "rapid": ["[data-progress=\"0.34\"]", "[data-progress=\"1\"]"],
+    "selectedElement": "#depth-stage",
+    "selectedAttribute": "data-selected",
+    "expectedSelected": "index",
+    "reset": "#reset-button"
+  },
+  "reverseScroll": [{"progress":0.68,"readout":"068"},{"progress":0.34,"readout":"034"},{"progress":0,"readout":"000"}],
+  "about": {"open": "[data-open-lab=\"parameters\"]", "dialog": "#lab-dialog", "close": "#lab-close"},
+  "respectReducedMotion": true,
+  "mobilePhase": {"selector": "[data-progress=\"1\"]", "readout": "100", "selected": "#depth-stage[data-phase=\"index\"]", "detail": ".phase-caption"},
+  "noJavaScript": {"content": ".chapter", "detail": ".chapter-description", "minimum": 3, "hiddenControls": ".scene-controls, .motion-toggle, .chapter-open, .formula-actions"},
+  "mobile": {"width":390,"height":844,"deviceScaleFactor":2}
+}

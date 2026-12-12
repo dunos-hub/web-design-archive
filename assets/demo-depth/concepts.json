@@ -1,0 +1,83 @@
+{
+  "mode": "signature",
+  "projectType": "experiment",
+  "brief": "Create a substantial motion-system showcase without photography, material rendering, 3D or third-party assets. Demonstrate continuous whole-page transformation, meaningful typography, shared-element navigation and useful direct control, not a short card animation.",
+  "concepts": [
+    {
+      "name": "DEPTH / 字里之间",
+      "metaphor": "A letter is not a flat shape but a place containing smaller, complete worlds.",
+      "contentReason": "Motion direction has levels of abstraction: page, relationship, mechanism and action. Semantic zoom lets the visitor travel through those levels instead of watching unrelated sections.",
+      "driver": ["native scroll", "phase controls", "pointer and range input"],
+      "states": [
+        {"name": "letter", "visual": "The O in MOVE is a real framed world inside a monumental typographic composition."},
+        {"name": "relationship", "visual": "The camera enters the O, revealing the relationship between origin, process and result."},
+        {"name": "mechanism", "visual": "The camera enters the relationship's central frame, revealing a usable transition workspace."},
+        {"name": "index", "visual": "The camera exits into a different content index, followed by three direct-manipulation laboratories."}
+      ],
+      "continuity": "One SVG world, one camera and nested persistent frames; every intermediate scale comes from the same state.",
+      "surprise": "The letter's interior is a complete scene, and the relationship contains another complete scene.",
+      "inputResponse": "Scroll changes semantic scale; direct phases jump to readable states; pointer and range input alter real path geometry.",
+      "fallback": "Manually selectable stable scenes and semantic HTML preserve every explanation and action.",
+      "performance": "One bounded SVG scene with level-of-detail visibility and event-driven rendering; no raster zoom or WebGL.",
+      "signature": {
+        "protagonist": "A nested typographic world and its camera",
+        "sharedState": "0 letter → 0.34 relationship → 0.68 mechanism → 1 new index",
+        "geometry": "Log-scale camera travel through persistent nested SVG frames",
+        "typography": "The letter is both content and viewport; each scale reveals a new reading responsibility",
+        "input": "Scroll changes scale, controls change phase, pointer and range change transition geometry",
+        "keyFrames": ["Monumental MOVE composition", "Relationship inside the letter", "Interactive mechanism inside the relationship", "A new content index"]
+      },
+      "scores": {"relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2}
+    },
+    {
+      "name": "SYNTAX / 标点迁徙",
+      "metaphor": "The punctuation that connects a sentence becomes the route through an entire page.",
+      "contentReason": "Input, state and action have grammatical as well as visual relationships; changing the sentence's protagonist explains how interfaces assign agency.",
+      "driver": ["word selection", "keyboard", "View Transitions"],
+      "states": [
+        {"name": "sentence", "visual": "Input, state and action form one complete sentence."},
+        {"name": "roles", "visual": "Selecting a word changes its grammatical role and the rest of the sentence rearranges around it."},
+        {"name": "navigation", "visual": "The sentence's shared words and punctuation become the navigation for a full-screen experiment."}
+      ],
+      "continuity": "Keyed word nodes move with FLIP; native View Transitions hand the selected word to a full-screen title.",
+      "surprise": "Changing the subject changes the entire sentence, not only the selected word's color.",
+      "inputResponse": "Word selection changes sentence structure and opens a corresponding live experiment.",
+      "fallback": "The complete sentence and three ordinary controls remain usable without transition support.",
+      "performance": "A handful of keyed text nodes; no letter splitting or continuous animation.",
+      "signature": {
+        "protagonist": "Three words and their changing grammatical roles",
+        "sharedState": "Sentence → selected role → full-screen experiment",
+        "geometry": "Word order, measure and title position change",
+        "typography": "Words are the content, controls and scene titles",
+        "input": "Selection chooses agency and navigation",
+        "keyFrames": ["Complete sentence", "Reordered roles", "Selected word becomes a full-screen title"]
+      },
+      "scores": {"relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2}
+    },
+    {
+      "name": "EXCHANGE / 方向交换",
+      "metaphor": "Two sides of a conversation exchange their responsibility for leading the page.",
+      "contentReason": "A transition connects an input to an outcome; the interface should let visitors inspect either side without losing the relationship.",
+      "driver": ["selection", "slider", "pointer"],
+      "states": [
+        {"name": "dialogue", "visual": "Input and outcome occupy two balanced sides with an explicit connection."},
+        {"name": "exchange", "visual": "The selected side takes the lead while the other becomes supporting evidence."},
+        {"name": "instrument", "visual": "The relationship becomes an adjustable parameter that changes geometry, color and reading order."}
+      ],
+      "continuity": "The same labels, structural connector and detail frame survive both directions.",
+      "surprise": "The supporting side can become the main reading path without navigating away.",
+      "inputResponse": "Selection changes leadership; the slider changes the actual transition process.",
+      "fallback": "Both sides remain readable in a stable stacked layout, with native range controls.",
+      "performance": "DOM geometry and one bounded SVG path; all animation stops after settling.",
+      "signature": {
+        "protagonist": "The relationship between input and outcome",
+        "sharedState": "Dialogue → leadership exchange → adjustable instrument",
+        "geometry": "Reading order, column widths, frame position and path curvature",
+        "typography": "Labels exchange headline and annotation roles",
+        "input": "Selection and a continuous range change the relationship",
+        "keyFrames": ["Balanced dialogue", "Selected leadership", "Usable motion instrument"]
+      },
+      "scores": {"relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2}
+    }
+  ]
+}

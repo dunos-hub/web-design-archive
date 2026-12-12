@@ -1,0 +1,34 @@
+{
+  "id": "depth-semantic-zoom-and-scene-handoffs",
+  "protagonist": "One nested typographic SVG world and the same camera travelling through its levels of meaning",
+  "stateDriver": "native scroll progress plus explicit phase, selection and range inputs",
+  "states": [
+    {"id": "letter", "at": 0, "changes": ["scale", "position", "layout", "font-size"]},
+    {"id": "relationship", "at": 0.34, "changes": ["scale", "position", "path-d", "layout"]},
+    {"id": "mechanism", "at": 0.68, "changes": ["scale", "position", "path-d", "order"]},
+    {"id": "index", "at": 1, "changes": ["scale", "position", "layout", "order"]}
+  ],
+  "continuity": [
+    {"selector": "#camera, #letter-portal", "from": "letter", "to": "relationship", "properties": ["scale", "x", "y", "width", "height"]},
+    {"selector": "#camera, #relation-frame, #intent-path", "from": "relationship", "to": "mechanism", "properties": ["scale", "x", "y", "width", "height", "path-d"]},
+    {"selector": "#camera, #world", "from": "mechanism", "to": "index", "properties": ["scale", "x", "y", "width", "height"]}
+  ],
+  "input": {
+    "scroll": "Native scroll moves one camera logarithmically through semantic levels and out to a different index.",
+    "phase": "Four explicit controls synchronize the model and native scroll without requiring a smooth-scroll API.",
+    "pointer": "Pointer position changes the control points of the real workspace path.",
+    "range": "A labeled range drives layout, geometry, palette and readout together.",
+    "selection": "Word roles, full-screen chapter navigation and return focus use stable identities and a generation token.",
+    "keyboard": "All chapter controls are buttons, the range is native, and Escape closes the active experiment."
+  },
+  "cancellation": {
+    "strategy": "latest-intent-wins with current-value damping and versioned View Transition cleanup",
+    "returnPath": "Direct phase buttons return through the same world; Escape closes the experiment and restores its source control.",
+    "cleanup": ["requestAnimationFrame", "view-transition-name", "dialog scroll lock", "source focus", "download object URL", "stale generation callbacks"]
+  },
+  "reducedMotion": {
+    "staticState": "letter",
+    "manualControls": true,
+    "preserves": ["semantic page text", "stable map phases", "all chapter controls", "range input", "dialog content", "copy action", "JSON downloads"]
+  }
+}

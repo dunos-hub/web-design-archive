@@ -1,0 +1,55 @@
+{
+  "brief": "柏林建筑事务所，强调既有结构、材料与公共空间；原创建筑矢量图，无视频、无第三方素材。",
+  "concepts": [
+    {
+      "name": "空间装配",
+      "metaphor": "建筑不是一张平面照片，而是一组可以拆开并重新装配的空间层。",
+      "contentReason": "立面本身有清楚的结构网格，七个结构开间可以直接对应建筑的构造逻辑。",
+      "driver": ["首屏自动展开", "滚动装配", "按钮切换", "指针微调视角"],
+      "states": [
+        { "name": "完整立面", "visual": "七个开间在同一平面，是一张可识别的建筑照片。" },
+        { "name": "爆炸结构", "visual": "七个开间沿空间深度分开，形成可看见层次的建筑模型。" },
+        { "name": "重新装配", "visual": "滚动时间距和角度归零，重新成为完整立面。" }
+      ],
+      "continuity": "七个开间始终使用同一张照片的对应区域，没有替换成另一张图。",
+      "surprise": "熟悉的立面可以变成空间结构，但结构最终仍能合回原图。",
+      "inputResponse": "滚动控制装配程度，按钮可反向拆解，指针只微调视角而不抢走主导。",
+      "fallback": "Motion off 直接显示完整立面，按钮仍可即时切换。",
+      "performance": "七个合成层，单一 rAF 在目标变化时运行，时间差阻尼并收敛。",
+      "scores": { "relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2 }
+    },
+    {
+      "name": "光线迁移",
+      "metaphor": "同一空间在不同时间被重新理解，光不是滤镜，而是阅读建筑的尺度。",
+      "contentReason": "摄影中有玻璃、木格与深阴影，光线方向能揭示立面深度。",
+      "driver": ["滚动太阳路径", "拖动时间刻度"],
+      "states": [
+        { "name": "清晨", "visual": "低角度光线与长阴影，空间偏冷。" },
+        { "name": "正午", "visual": "阴影收短，立面细节最清楚。" },
+        { "name": "入夜", "visual": "室内暖光成为主角，外部结构退后。" }
+      ],
+      "continuity": "建筑照片不变，只改变光照、阴影和室内亮度。",
+      "surprise": "用户控制的不是图片切换，而是同一个空间的时间。",
+      "inputResponse": "拖动时间刻度可以停在任意光照状态。",
+      "fallback": "显示摄影原图与静态时间刻度。",
+      "performance": "小画布只处理光照，不引入粒子或大型 WebGL 场景。",
+      "scores": { "relevance": 2, "distinctiveness": 1, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 1 }
+    },
+    {
+      "name": "材料记忆",
+      "metaphor": "改造不是覆盖过去，而是让旧结构和新使用方式在同一剖面上共存。",
+      "contentReason": "事务所强调既有建筑与适应性改造，剖面能直接表达保留与新增。",
+      "driver": ["拖动剖线", "项目切换"],
+      "states": [
+        { "name": "既有结构", "visual": "线稿、结构轴网与原始材料位于剖面一侧。" },
+        { "name": "新增空间", "visual": "真实摄影和新的使用信息位于另一侧。" }
+      ],
+      "continuity": "同一剖线两侧共享同一几何坐标，拖动不破坏空间对应关系。",
+      "surprise": "用户不是淡入新旧图，而是亲手移动改造边界。",
+      "inputResponse": "拖动剖线决定保留与新增各自可见多少。",
+      "fallback": "默认 50% 剖面，并提供键盘左右键控制。",
+      "performance": "只更新 clip-path 与一条剖线，图片预先加载。",
+      "scores": { "relevance": 2, "distinctiveness": 1, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2 }
+    }
+  ]
+}

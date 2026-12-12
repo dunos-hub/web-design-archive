@@ -1,7 +1,7 @@
 {
   "name": "web-design-archive",
-  "version": "1.0.0",
-  "description": "Content-first creative web design and motion prototyping skill with real browser audits",
+  "version": "1.1.0",
+  "description": "Content-first creative direction and unified motion systems with practical business foundations and real browser audits",
   "type": "module",
   "private": false,
   "license": "MIT",
@@ -9,10 +9,12 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node tools/check-concepts.mjs references/concepts-architecture.json && node --check tools/runtime.mjs && node --check tools/serve.mjs && node --check tools/audit.mjs && node --check tools/browser-audit.mjs && node --check tools/motion-audit.mjs && node --check tools/generate-demo-assets.mjs",
+    "test": "node tools/check-concepts.mjs references/concepts-architecture.json && node tools/check-concepts.mjs assets/demo-fold/concepts.json && node --check tools/runtime.mjs && node --check tools/serve.mjs && node --check tools/audit.mjs && node --check tools/browser-audit.mjs && node --check tools/motion-audit.mjs && node --check tools/surface-audit.mjs && node --check tools/generate-demo-assets.mjs",
     "assets": "node tools/generate-demo-assets.mjs",
     "serve": "node tools/serve.mjs assets/demo-architecture-v4 8787",
+    "serve:fold": "node tools/serve.mjs assets/demo-fold 8792",
     "audit": "node tools/browser-audit.mjs",
-    "audit:motion": "node tools/motion-audit.mjs"
+    "audit:motion": "node tools/motion-audit.mjs",
+    "audit:surface": "node tools/surface-audit.mjs"
   }
 }

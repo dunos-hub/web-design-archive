@@ -82,8 +82,19 @@ try {
       await evaluate(`window.scrollTo({top:${y},behavior:'instant'}); true`, sid);
       await sleep(55);
     }
+    await evaluate(`(async()=>{
+      const results = new Map();
+      await Promise.all([...document.images].map(async img => {
+        try {
+          img.loading = 'eager';
+          await Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('image decode timeout')),8000))]);
+          results.set(img,{ok:img.naturalWidth>0});
+        } catch(error) { results.set(img,{ok:false,error:String(error)}); }
+      }));
+      window.__auditImageDecode = results;
+      return true;
+    })()`, sid);
     await evaluate("window.scrollTo({top:0,behavior:'instant'}); true", sid);
-    await evaluate(`Promise.all([...document.images].map(img=>img.complete?Promise.resolve(true):new Promise(resolve=>{img.addEventListener('load',()=>resolve(true),{once:true});img.addEventListener('error',()=>resolve(false),{once:true});setTimeout(()=>resolve(false),5000)})))`, sid);
     await sleep(450);
   }
   await navigate(1440, 900, false);
@@ -94,7 +105,7 @@ try {
     scrollWidth:document.documentElement.scrollWidth,
     scrollHeight:document.documentElement.scrollHeight,
     textLength:document.body.innerText.trim().length,
-    images:[...document.images].map(i=>({src:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0,width:i.naturalWidth})),
+    images:[...document.images].map(i=>({src:i.getAttribute('src'),ok:window.__auditImageDecode.get(i)?.ok===true,complete:i.complete,width:i.naturalWidth,error:window.__auditImageDecode.get(i)?.error})),
     emptyLinks:[...document.querySelectorAll('a')].filter(a=>!a.getAttribute('href')||a.getAttribute('href')==='#').length,
     h1Font:document.querySelector('h1')?getComputedStyle(document.querySelector('h1')).fontFamily:null,
     spatial:(()=>{const e=document.querySelector('#spatial-stack');if(!e)return null;return {rect:e.getBoundingClientRect().toJSON(),transform:e.style.transform,gap:e.style.getPropertyValue('--layer-gap'),lift:e.style.getPropertyValue('--layer-lift'),slices:[...e.children].map(x=>({width:getComputedStyle(x).width,rect:x.getBoundingClientRect().toJSON(),backgroundSize:getComputedStyle(x).backgroundSize,backgroundPosition:getComputedStyle(x).backgroundPosition,transform:getComputedStyle(x).transform}))}})(),

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-motion="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae1">
+  <meta name="description" content="MOTION ATLAS 运动图谱：一条连续滚动长页，18 种空间、交接、文字、操纵、连续状态与转场机制随滚动自然发生。">
+  <title>MOTION ATLAS — 一条滚动，十八种变化</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="labs.css">
+  <link rel="stylesheet" href="story.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="story-global"><a class="brand" href="#story-intro">MOTION ATLAS<span>/ 运动图谱</span></a><div class="story-actions"><button id="story-tour" type="button" aria-pressed="false">一键滚动巡演 ↗</button><button class="motion-toggle" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>动效 关</span></button></div></header>
+  <main>
+    <section class="story-intro" id="story-intro" aria-labelledby="story-intro-title">
+      <span class="intro-count" aria-hidden="true">18</span>
+      <div><p class="eyebrow">ONE CONTINUOUS SCROLL</p><h1 id="story-intro-title">把十八种变化，<br>放进一条滚动。</h1></div>
+      <div class="intro-copy"><p>不用点进某个实验。向下滚动，让每个场景自己进入、变化、交接，再离开。</p><p>这是一条完整长页，不是十八张功能卡片。你可以只看滚动，也可以在任一章节直接操作。</p><div class="intro-meta"><span>18 个独立运动系统</span><span>HTML / CSS / SVG</span><span>无图片 · 无 3D · 无依赖</span></div></div>
+      <p class="intro-scroll"><span>↓</span> 开始向下，页面会自己改变</p><div class="intro-categories"><span>空间</span><span>交接</span><span>文字</span><span>操纵</span><span>连续</span><span>转场</span></div>
+    </section>
+    <div id="story-sequence"></div>
+    <section class="story-outro" id="story-outro" aria-labelledby="outro-title">
+      <div class="outro-heading"><p>ONE PAGE / MANY RELATIONSHIPS</p><h2 id="outro-title">不是十八个效果，<br>是十八条路径。</h2><p>它们共享同一条原生滚动，却拥有不同的主角、输入和空间关系。你不需要进入另一个页面，才能理解变化为何发生。</p></div>
+      <div class="outro-notes"><article><span>01 / NATIVE SCROLL</span><h3>滚动是共同语言</h3><p>每个章节随滚动进入与退出。需要逐层展开的场景，也直接使用页面自己的滚动进度。</p></article><article><span>02 / LOCAL OWNERSHIP</span><h3>输入各有归属</h3><p>指针、滑杆、按钮、拖动和键盘只影响当前章节，不抢走整页的滚动与返回。</p></article><article><span>03 / CONTINUITY</span><h3>身份穿过变化</h3><p>节点、文字、边界、路径和角色保持可辨认，变化不只是透明度和颜色。</p></article><article><span>04 / WAY BACK</span><h3>任何一章都可返回</h3><p>可以向上滚、直接操作、暂停巡演或关闭动效。完整内容不会只在动画里存在。</p></article></div>
+      <div class="outro-actions"><button id="download-atlas" type="button">下载运动图谱 <span aria-hidden="true">↓</span></button><p id="export-status" role="status" aria-live="polite"></p><a href="#story-intro">回到开始 ↑</a></div>
+    </section>
+  </main>
+  <span id="scroll-current" aria-hidden="true">导言 / 18</span><progress id="scroll-progress" max="1" value="0" aria-label="页面滚动进度"></progress><span id="tour-status" role="status" aria-live="polite"></span>
+  <noscript>
+    <main class="static-atlas"><p class="eyebrow">MOTION ATLAS / 静态阅读</p><h1>一条滚动，十八种变化。</h1><p>当前未启用 JavaScript。每个章节的机制、输入与返回方式仍保留如下；启用后可沿同一条长页操作全部实验。</p>
+      <details><summary>01 尺度穿越</summary><p>从城市到街区再到窗户，使用真实嵌套矢量结构改变信息尺度。可反向返回，减少动态时显示稳定场景。</p></details>
+      <details><summary>02 关系成轨</summary><p>名单、关系轨道与当前主角之间的拓扑变化，节点身份和连接线保持连续。</p></details>
+      <details><summary>03 边界生长</summary><p>下划线、框架和分屏边界承担不同职责，边界与内容一起变化。</p></details>
+      <details><summary>04 身份接力</summary><p>同一个 DOM 标题节点从索引进入文章，再返回原位置，不复制、不替换身份。</p></details>
+      <details><summary>05 整页让位</summary><p>中间的细线逐渐接管空间并成为答案，支持正反向场景交接。</p></details>
+      <details><summary>06 真实跨页</summary><p>两个独立 URL 通过共享标记交接，支持原生跨页转场和普通链接降级。</p></details>
+      <details><summary>07 断句成义</summary><p>改变阅读宽度与真实换行位置，让复杂句子的语义层次显现。</p></details>
+      <details><summary>08 文字寻路</summary><p>文字沿真实路径到达输入、关系和行动三个站点，路径承担导航。</p></details>
+      <details><summary>09 语义重排</summary><p>证据、解释与决策交换句法角色，改变阅读顺序和因果关系。</p></details>
+      <details><summary>10 距离聚焦</summary><p>内容按与指针的距离改变位置与层级，远处让出空间，近处承担焦点。</p></details>
+      <details><summary>11 弹性传递</summary><p>一个节点的位移通过不同刚度传递到后续步骤，支持拖动、回弹和重置。</p></details>
+      <details><summary>12 阈值重排</summary><p>四项内容分配 100% 的注意力，权重改变排名、宽度和视觉层级。</p></details>
+      <details><summary>13 无缝循环</summary><p>索引越过首尾时，原节点进入另一端，逻辑身份不丢失、不硬切。</p></details>
+      <details><summary>14 时间换景</summary><p>时间同时改变布局、密度、内容与光照，而非简单更换配色。</p></details>
+      <details><summary>15 重叠节奏</summary><p>标题、证据、行动与辅助线在重叠时间区间中接管和让位。</p></details>
+      <details><summary>16 分屏换位</summary><p>拖动比较边界，改变原始结构与新结构的空间和主次。</p></details>
+      <details><summary>17 意图中断</summary><p>新选择从当前几何接管，最后一次意图获胜，Escape 恢复稳定状态。</p></details>
+      <details><summary>18 结构剖面</summary><p>阅读表层沿结构缝分开，露出真实骨架，支持反向恢复。</p></details>
+    </main>
+  </noscript>
+</body>
+</html>

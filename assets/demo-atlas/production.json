@@ -1,0 +1,37 @@
+{
+  "page": "index.html",
+  "story": [
+    {"purpose": "说明展示边界", "content": "十八种有内容意义的运动机制，不是十八次淡入或同一模板换色", "visual": "一条原生滚动长页、明确的开场与可中断滚动巡演"},
+    {"purpose": "改变空间关系", "content": "嵌套尺度、拓扑、边界、场景交接与真实跨文档", "visual": "独立的全屏空间系统与返回路径"},
+    {"purpose": "改变阅读关系", "content": "断句、文字路径、语义角色、筛选与循环索引", "visual": "文字成为路径、角色、坐标与阅读顺序"},
+    {"purpose": "验证直接操纵", "content": "磁吸、弹簧链、阈值排序、分屏与中断", "visual": "指针、拖动、键盘和触摸改变真实几何"},
+    {"purpose": "验证连续状态", "content": "时间、节奏、剖面和可取消的连续目标", "visual": "同一对象沿可逆状态变化，不依赖入场效果"},
+    {"purpose": "交付可复用知识", "content": "每个实验说明主角、输入、连续性、返回与降级", "visual": "运动方法说明与真实图谱 JSON 下载"}
+  ],
+  "assets": [
+    {"source": "original", "subject": "十八种独立运动机制及其实际状态", "file": "data.mjs", "rights": "原创代码、文案与矢量结构，MIT；无外部素材", "evidence": "atlas-desktop.png、atlas-mobile.png 与真实浏览器逐章状态、输入、返回检查", "reviewed": true}
+  ],
+  "actions": [
+    {"type": "navigate", "label": "沿同一长页进入连续场景", "target": "#story-sequence"},
+    {"type": "control", "label": "一键滚动巡演并可随时中断", "target": "#story-tour"},
+    {"type": "navigate", "label": "真实跨文档转场", "target": "route-a.html"},
+    {"type": "download", "label": "下载运动图谱", "target": "motion-atlas.json"}
+  ],
+  "review": {
+    "technical": "verified",
+    "technicalEvidence": [
+      "browser-audit.json：18/18 桌面机制与 18/18 移动状态通过，桌面 1440×900，移动视口 390×844",
+      "真实 DOM 节点身份、原位置与焦点返回；快速章节切换、正向状态与重置通过",
+      "原生滚动、巡演进入、真实 wheel 中断、显式暂停和返回开场后 0 个场景帧通过",
+      "第 1、5、18 章舞台中央真实 wheel 输入分别推进 320px；overscroll-behavior 均为 auto，不再阻断文档滚动链",
+      "真实 route-a.html / route-b.html 独立文档与共享视觉身份通过",
+      "减少动态保留 65 个手动按钮、0 个多余动画帧；无横向溢出、运行时异常或超过 200ms 的长任务",
+      "内置浏览器真实点击下载 motion-atlas.json 到浏览器下载目录，并验证 18 个唯一机制、17055 字节",
+      "物理触摸设备性能未实测；移动结果为浏览器模拟，不代替实机验证"
+    ],
+    "aesthetic": "pending",
+    "originality": "pending",
+    "content": "verified",
+    "evidence": ["atlas-desktop.png", "atlas-mobile.png", "browser-audit.json"]
+  }
+}

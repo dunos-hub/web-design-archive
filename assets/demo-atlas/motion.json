@@ -1,0 +1,32 @@
+{
+  "id": "motion-atlas-one-continuous-scroll",
+  "protagonist": "Eighteen independent content objects and their relationships, encountered along one native-scroll document",
+  "stateDriver": "document scroll owns chapter entry and scroll-led scenes; each visible chapter owns its local input and rendered state; guided scroll is optional and cancellable",
+  "states": [
+    {"id": "introduction", "at": 0, "changes": ["layout", "position", "size"]},
+    {"id": "continuous-scenes", "at": 0.5, "changes": ["scale", "topology", "path-d", "order", "layout", "clip-path"]},
+    {"id": "usable-return", "at": 1, "changes": ["position", "size", "layout", "order"]}
+  ],
+  "continuity": [
+    {"selector": "#story-sequence", "from": "introduction", "to": "continuous-scenes", "properties": ["position", "layout"]},
+    {"selector": "[data-lab]", "from": "continuous-scenes", "to": "usable-return", "properties": ["position", "size", "path-d", "layout"]}
+  ],
+  "input": {
+    "scroll": "The native document drives chapter entry and the three scroll-led scenes without nested scroll containers or wheel cancellation.",
+    "pointer": "Distance-based focus and dragging change geometry only inside their owning chapters.",
+    "range": "Native range inputs change normalized state and expose the same operation to keyboard users.",
+    "buttons": "Stable phase buttons and chapter-specific selections remain available independently of scroll.",
+    "link": "A real second HTML document demonstrates cross-document shared-element navigation with ordinary-link fallback.",
+    "tour": "An explicit guided scroll visits the same long page; real wheel, touch, keyboard, pointer input or pause immediately returns control."
+  },
+  "cancellation": {
+    "strategy": "latest-intent-wins; scroll only updates scene state and never pulls the previous chapter back; a shared node returns to its recorded original sibling position",
+    "returnPath": "Reverse the native scroll, use stable phase controls, or cancel a local interaction. The shared title returns to its original article and focus. Route pages support ordinary links and browser history.",
+    "cleanup": ["requestAnimationFrame outside visible chapters", "guided-scroll timeout", "WAAPI animations", "ResizeObserver on disposal", "pointer capture", "temporary transition names", "download object URL"]
+  },
+  "reducedMotion": {
+    "staticState": "usable-return",
+    "manualControls": true,
+    "preserves": ["all 18 explanations", "stable phases", "range and button controls", "real route links", "focus and return", "atlas JSON export"]
+  }
+}

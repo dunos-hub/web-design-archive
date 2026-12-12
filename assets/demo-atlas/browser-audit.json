@@ -1,0 +1,581 @@
+{
+  "url": "http://127.0.0.1:8800/?motion=on",
+  "desktopResults": [
+    {
+      "id": "depth",
+      "ok": true,
+      "phase": "0.65",
+      "reset": "0"
+    },
+    {
+      "id": "orbit",
+      "ok": true,
+      "phase": "0.65",
+      "reset": "0"
+    },
+    {
+      "id": "boundary",
+      "ok": true,
+      "phase": "0.65",
+      "reset": "0"
+    },
+    {
+      "id": "shared",
+      "ok": true,
+      "phase": "1",
+      "reset": "0"
+    },
+    {
+      "id": "handoff",
+      "ok": true,
+      "phase": "0.65",
+      "reset": "0"
+    },
+    {
+      "id": "route",
+      "ok": true,
+      "phase": "1",
+      "reset": "0"
+    },
+    {
+      "id": "measure",
+      "ok": true,
+      "phase": "0.65",
+      "reset": "0"
+    },
+    {
+      "id": "path",
+      "ok": true,
+      "phase": "0.65",
+      "reset": "0"
+    },
+    {
+      "id": "syntax",
+      "ok": true,
+      "phase": "1",
+      "reset": "0"
+    },
+    {
+      "id": "magnetic",
+      "ok": true,
+      "phase": "0.5",
+      "reset": "0"
+    },
+    {
+      "id": "spring",
+      "ok": true,
+      "phase": "0.9395424836601307",
+      "reset": "0"
+    },
+    {
+      "id": "threshold",
+      "ok": true,
+      "phase": "0.65",
+      "reset": "0"
+    },
+    {
+      "id": "loop",
+      "ok": true,
+      "phase": "0.2",
+      "reset": "0"
+    },
+    {
+      "id": "time",
+      "ok": true,
+      "phase": "0.65",
+      "reset": "0"
+    },
+    {
+      "id": "rhythm",
+      "ok": true,
+      "phase": "0.65",
+      "reset": "0"
+    },
+    {
+      "id": "split",
+      "ok": true,
+      "phase": "1",
+      "reset": "0"
+    },
+    {
+      "id": "interrupt",
+      "ok": true,
+      "phase": "1",
+      "reset": "0"
+    },
+    {
+      "id": "cutaway",
+      "ok": true,
+      "phase": "0.65",
+      "reset": "0"
+    }
+  ],
+  "mobileResults": [
+    {
+      "id": "depth",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "orbit",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "boundary",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "shared",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "handoff",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "route",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "measure",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "path",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "syntax",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "magnetic",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "spring",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "threshold",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "loop",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "time",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "rhythm",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "split",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "interrupt",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "id": "cutaway",
+      "ok": true,
+      "width": 390,
+      "scrollWidth": 390
+    }
+  ],
+  "checks": [
+    {
+      "name": "one native-scroll document exposes all 18 scenes without nested scroll containers",
+      "ok": true,
+      "detail": {
+        "labs": 18,
+        "title": "把十八种变化，放进一条滚动。",
+        "scrollers": [
+          "hidden",
+          "hidden",
+          "hidden"
+        ]
+      }
+    },
+    {
+      "name": "all 18 labs render, accept input and return without overflow",
+      "ok": true,
+      "detail": [
+        {
+          "id": "depth",
+          "ok": true,
+          "phase": "0.65",
+          "reset": "0"
+        },
+        {
+          "id": "orbit",
+          "ok": true,
+          "phase": "0.65",
+          "reset": "0"
+        },
+        {
+          "id": "boundary",
+          "ok": true,
+          "phase": "0.65",
+          "reset": "0"
+        },
+        {
+          "id": "shared",
+          "ok": true,
+          "phase": "1",
+          "reset": "0"
+        },
+        {
+          "id": "handoff",
+          "ok": true,
+          "phase": "0.65",
+          "reset": "0"
+        },
+        {
+          "id": "route",
+          "ok": true,
+          "phase": "1",
+          "reset": "0"
+        },
+        {
+          "id": "measure",
+          "ok": true,
+          "phase": "0.65",
+          "reset": "0"
+        },
+        {
+          "id": "path",
+          "ok": true,
+          "phase": "0.65",
+          "reset": "0"
+        },
+        {
+          "id": "syntax",
+          "ok": true,
+          "phase": "1",
+          "reset": "0"
+        },
+        {
+          "id": "magnetic",
+          "ok": true,
+          "phase": "0.5",
+          "reset": "0"
+        },
+        {
+          "id": "spring",
+          "ok": true,
+          "phase": "0.9395424836601307",
+          "reset": "0"
+        },
+        {
+          "id": "threshold",
+          "ok": true,
+          "phase": "0.65",
+          "reset": "0"
+        },
+        {
+          "id": "loop",
+          "ok": true,
+          "phase": "0.2",
+          "reset": "0"
+        },
+        {
+          "id": "time",
+          "ok": true,
+          "phase": "0.65",
+          "reset": "0"
+        },
+        {
+          "id": "rhythm",
+          "ok": true,
+          "phase": "0.65",
+          "reset": "0"
+        },
+        {
+          "id": "split",
+          "ok": true,
+          "phase": "1",
+          "reset": "0"
+        },
+        {
+          "id": "interrupt",
+          "ok": true,
+          "phase": "1",
+          "reset": "0"
+        },
+        {
+          "id": "cutaway",
+          "ok": true,
+          "phase": "0.65",
+          "reset": "0"
+        }
+      ]
+    },
+    {
+      "name": "real wheel input inside every scroll-led stage advances the native document",
+      "ok": true,
+      "detail": [
+        {
+          "id": "depth",
+          "before": 1476,
+          "after": 1796,
+          "behavior": "auto",
+          "ok": true
+        },
+        {
+          "id": "handoff",
+          "before": 7596,
+          "after": 7916,
+          "behavior": "auto",
+          "ok": true
+        },
+        {
+          "id": "cutaway",
+          "before": 25056,
+          "after": 25376,
+          "behavior": "auto",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "rapid chapter switching keeps the latest scene",
+      "ok": true,
+      "detail": {
+        "lab": "shared",
+        "title": "身份接力"
+      }
+    },
+    {
+      "name": "scrolling back to the intro stops all lab-owned frames",
+      "ok": true,
+      "detail": {
+        "intro": true,
+        "frames": 0
+      }
+    },
+    {
+      "name": "guided tour scrolls the document into the first scene",
+      "ok": true,
+      "detail": {
+        "current": "01 / 18",
+        "y": 2138,
+        "selector": false
+      }
+    },
+    {
+      "name": "a real wheel gesture interrupts the guided scroll",
+      "ok": true,
+      "detail": {
+        "lab": "syntax",
+        "status": "已暂停，滚动与操作都由你接管。"
+      }
+    },
+    {
+      "name": "tour can be stopped explicitly",
+      "ok": true,
+      "detail": {
+        "status": "已暂停，滚动与操作都由你接管。",
+        "pressed": "false"
+      }
+    },
+    {
+      "name": "all 18 labs have usable touch/mobile states without horizontal overflow",
+      "ok": true,
+      "detail": [
+        {
+          "id": "depth",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "orbit",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "boundary",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "shared",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "handoff",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "route",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "measure",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "path",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "syntax",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "magnetic",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "spring",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "threshold",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "loop",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "time",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "rhythm",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "split",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "interrupt",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "id": "cutaway",
+          "ok": true,
+          "width": 390,
+          "scrollWidth": 390
+        }
+      ]
+    },
+    {
+      "name": "reduced motion retains manual controls and no unnecessary frame loop",
+      "ok": true,
+      "detail": {
+        "motion": "off",
+        "buttons": 65,
+        "raf": 0
+      }
+    },
+    {
+      "name": "no main-thread stall over 200ms",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "route A is a real independently readable document",
+      "ok": true,
+      "detail": {
+        "page": "a",
+        "title": "起点的身份。",
+        "href": "http://127.0.0.1:8800/route-a.html?motion=on"
+      }
+    },
+    {
+      "name": "route B receives the shared visual identity through real navigation",
+      "ok": true,
+      "detail": {
+        "page": "b",
+        "title": "角色的迁移。",
+        "href": "http://127.0.0.1:8800/route-b.html?motion=on"
+      }
+    },
+    {
+      "name": "no runtime exceptions across all 18 labs and route navigation",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "longtasks": [],
+  "screenshots": {
+    "desktop": "atlas-desktop.png",
+    "mobile": "atlas-mobile.png"
+  },
+  "manualVerificationNeeded": [
+    "all 18 visual directions and actual playback",
+    "native download of motion-atlas.json",
+    "physical touch-device performance"
+  ]
+}

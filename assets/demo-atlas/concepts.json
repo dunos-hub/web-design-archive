@@ -1,0 +1,82 @@
+{
+  "mode": "signature",
+  "projectType": "experiment",
+  "brief": "Build one native-scroll long page containing at least 18 non-repetitive motion mechanisms encountered by scrolling, not a gallery of links to separate experiments. Each must have a meaningful subject, structural change, direct input, a return path, a reduced-motion presentation and an optional guided scroll. No photography, 3D, third-party assets or generic entrance animations.",
+  "concepts": [
+    {
+      "name": "MOTION ATLAS / 运动图谱",
+      "metaphor": "One continuous street whose rooms are organized by different rules, encountered in sequence rather than through a directory of separate destinations.",
+      "contentReason": "Motion has distinct jobs: navigating levels, reordering information, transferring roles, manipulating parameters and handing off scenes. An atlas must make those differences operable, not just named.",
+      "driver": ["native scroll", "pointer and touch", "range and keyboard", "actual document navigation"],
+      "states": [
+        {"name": "introduction", "visual": "One clear invitation to scroll through eighteen different relationships, with no animated-card directory."},
+        {"name": "continuous-scenes", "visual": "Eighteen consecutive chapters, each with its own composition, subject, geometry and input model within the same native-scroll document."},
+        {"name": "return", "visual": "The same object returns to a readable stable state or route, with focus and local input ownership restored."}
+      ],
+      "continuity": "One persistent document owns native scroll and chapter entry while each visible chapter owns a documented local protagonist and input. Off-screen frames stop without replacing or destroying content.",
+      "surprise": "The difference is not the effect name: text becomes a route, a boundary becomes a page, a filter changes ranking and a real URL hands over a shared object.",
+      "inputResponse": "Visitors scroll through all chapters, then drag, point, select, use native ranges and keyboard, or explicitly start a cancellable guided scroll.",
+      "fallback": "Every mechanism has stable phases, semantic explanations and real controls when interpolation is disabled.",
+      "performance": "Only visible chapters render; their frames stop outside the active viewport region and event/animation resources are disposed with the document.",
+      "signature": {
+        "protagonist": "Eighteen different objects and the relationships they transform",
+        "sharedState": "Introduction → consecutive native-scroll chapters → stable return; each chapter has its own explicit local state",
+        "geometry": "Nested scale, topology, frame geometry, path position, reading order, ranking and scene ownership",
+        "typography": "Words act as indexes, clauses, paths, roles and scene titles, not static labels",
+        "input": "Scroll, pointer, drag, native range, keyboard and real URLs",
+        "keyFrames": ["A readable invitation to one continuous scroll", "A structurally different live scene within the same document", "A stable return with preserved focus"]
+      },
+      "scores": {"relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 1}
+    },
+    {
+      "name": "TEMPORAL EDITION / 时间编辑",
+      "metaphor": "An interactive timeline in which one real event is examined through eighteen temporal rules.",
+      "contentReason": "A single event has anticipation, overlap, reversal, delay, rhythm and cancellation, allowing deep exploration of timing without eighteen content topics.",
+      "driver": ["timeline scrub", "keyboard stepping", "interruption"],
+      "states": [
+        {"name": "event", "visual": "One event and its participants are introduced."},
+        {"name": "rules", "visual": "The same event is replayed through different temporal structures."},
+        {"name": "comparison", "visual": "Two temporal structures are compared and exported."}
+      ],
+      "continuity": "The same actors and event survive all timing rules.",
+      "surprise": "Timing alone changes who leads, who follows and when information becomes useful.",
+      "inputResponse": "A timeline changes event state and comparison order.",
+      "fallback": "Every timing rule has named keyframes and a static storyboard.",
+      "performance": "A bounded set of DOM rectangles and one timeline.",
+      "signature": {
+        "protagonist": "One event",
+        "sharedState": "Anticipation → overlap → cancellation",
+        "geometry": "Actors exchange positions and ownership through time",
+        "typography": "Time labels become structural markers",
+        "input": "Timeline scrub and interruption",
+        "keyFrames": ["Event", "Timing rule", "Comparison"]
+      },
+      "scores": {"relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2}
+    },
+    {
+      "name": "OBJECT JOURNEYS / 物体旅行",
+      "metaphor": "One shared object visits eighteen interface roles and changes its geometry to suit each one.",
+      "contentReason": "The object is a useful measuring stick for understanding how identity survives role transfer.",
+      "driver": ["selection", "scroll", "pointer"],
+      "states": [
+        {"name": "identity", "visual": "The shared object is introduced in a neutral state."},
+        {"name": "roles", "visual": "The object becomes an index, boundary, handle, path and page."},
+        {"name": "home", "visual": "The object returns with a record of its journey."}
+      ],
+      "continuity": "The same visual object is never replaced by a screenshot.",
+      "surprise": "A familiar object acquires responsibilities that were not obvious initially.",
+      "inputResponse": "Visitors select which role the object should acquire.",
+      "fallback": "A labeled role index exposes every final state.",
+      "performance": "One DOM element and one timeline.",
+      "signature": {
+        "protagonist": "One shared object",
+        "sharedState": "Neutral object → acquired role → return",
+        "geometry": "Position, dimensions and structural role",
+        "typography": "Labels explain the object's new responsibility",
+        "input": "Role selection and direct manipulation",
+        "keyFrames": ["Object", "New role", "Return"]
+      },
+      "scores": {"relevance": 1, "distinctiveness": 1, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2}
+    }
+  ]
+}

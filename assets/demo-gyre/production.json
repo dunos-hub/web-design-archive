@@ -1,0 +1,33 @@
+{
+  "page": "index.html",
+  "story": [
+    {"purpose": "建立产品定位", "content": "小时、分钟和秒成为三条可观察的轨道", "visual": "暖色工作室完整产品摄影与左侧编辑排版"},
+    {"purpose": "教会读时", "content": "通过外圈、中圈和内圈的金色标记读取时间", "visual": "可选择轨道的互动示意与手动/设备时间"},
+    {"purpose": "解释结构", "content": "从整体到轨道周期再到材质细节", "visual": "同一产品连续推进的摄影镜头与阶段说明"},
+    {"purpose": "比较色彩", "content": "雾银、石墨、黄铜三种色彩方案", "visual": "同一构图下的明确色彩变体，并注明非物理材质认证"},
+    {"purpose": "进入使用", "content": "摆放、读时、光照与日常维护", "visual": "可键盘切换的三步使用指南"},
+    {"purpose": "说明边界", "content": "概念结构、色彩、导出与不提供订购的真实边界", "visual": "完整的概念规格表"},
+    {"purpose": "保存配置", "content": "保存材质、背光、倾角与观察时刻", "visual": "真实 JSON 下载与系统打印入口"}
+  ],
+  "assets": [
+    {"source": "generated", "subject": "暖色工作室三轨桌面钟", "file": "images/gyre_hero_qwen_01.webp", "rights": "本机 Qwen-Image-2.1 原创生成", "evidence": "已读取原图：主体、留白、金属反射和接触阴影成立，无多余文字或 Logo", "reviewed": true},
+    {"source": "generated", "subject": "黄铜色彩方案", "file": "images/gyre_brass.webp", "rights": "对主视觉做本地局部调色，明确为色彩方案示意", "evidence": "已读取原图：与主图同构图，黄铜色彩差异清晰", "reviewed": true},
+    {"source": "generated", "subject": "石墨色彩方案", "file": "images/gyre_graphite.webp", "rights": "对主视觉做本地局部调色，明确为色彩方案示意", "evidence": "已读取原图：与主图同构图，石墨色彩差异清晰", "reviewed": true}
+  ],
+  "actions": [
+    {"type": "navigate", "label": "查看结构", "target": "#sequence"},
+    {"type": "navigate", "label": "选择材质", "target": "#materials"},
+    {"type": "navigate", "label": "使用指南", "target": "#usage"},
+    {"type": "navigate", "label": "配置与下载", "target": "#configure"},
+    {"type": "download", "label": "下载概念产品卡", "target": "gyre-brass-concept.json"},
+    {"type": "print", "label": "打印概念规格", "target": "window.print"}
+  ],
+  "review": {
+    "technical": "verified",
+    "technicalEvidence": ["browser-audit 10/10", "surface-audit 13/13", "真实下载并读取 gyre-brass-concept.json", "使用指南键盘切换通过"],
+    "aesthetic": "pending",
+    "originality": "verified",
+    "content": "verified",
+    "evidence": []
+  }
+}

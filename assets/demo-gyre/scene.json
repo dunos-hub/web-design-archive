@@ -1,0 +1,16 @@
+{
+  "surface": false,
+  "stage": "#sequence",
+  "canvas": "#hero-image",
+  "pointerTarget": "#top",
+  "phaseReadout": "#phase-number",
+  "meter": "#phase-meter",
+  "reducedScroll": true,
+  "phases": [
+    {"selector": "[data-phase=\"0\"]", "readout": "000"},
+    {"selector": "[data-phase=\"0.52\"]", "readout": "052"},
+    {"selector": "[data-phase=\"1\"]", "readout": "100"}
+  ],
+  "pointerPoints": [[980,420],[960,440],[940,460],[920,480]],
+  "mobile": {"width": 390, "height": 844, "deviceScaleFactor": 2}
+}

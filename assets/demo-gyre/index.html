@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh-CN" data-motion="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#efede5">
+<meta name="description" content="GYRE 轨道钟概念站：用三条轨道阅读时间，探索产品结构、材质与使用方式，并下载自己的概念配置。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23232720'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23d9c99f' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%23d9c99f' stroke-width='2'/%3E%3Ccircle cx='47' cy='23' r='4' fill='%23d9c99f'/%3E%3C/svg%3E">
+<title>GYRE — 时间，有了轨迹</title>
+<style>
+:root{--paper:#efede5;--ink:#272a22;--muted:#6d7162;--line:rgba(39,42,34,.18);--brass:#a58b57;--dark:#22291f;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;--sans:Arial,"Microsoft YaHei",sans-serif;--mono:Consolas,"Courier New",monospace;--pad:clamp(22px,4vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer}
+button,a,input{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #8a6f3d;outline-offset:5px}
+::selection{background:var(--dark);color:var(--paper)}
+img{display:block;max-width:100%}
+.skip-link{position:fixed;left:18px;top:-100px;z-index:30;padding:13px 18px;background:var(--dark);color:var(--paper)}
+.skip-link:focus{top:12px}
+.site-header{height:88px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:26px;border-bottom:1px solid var(--line);position:relative;z-index:10;background:var(--paper)}
+.brand{display:flex;align-items:baseline;gap:17px;font-family:var(--serif);font-size:34px;letter-spacing:-.055em}
+.brand small{font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.06em}
+.site-nav{display:flex;gap:31px;font-size:12px;align-items:center}
+.site-nav a{padding:12px 0;border-bottom:1px solid transparent}
+.site-nav a:hover{border-color:var(--ink)}
+.header-actions{display:flex;align-items:center;gap:22px}
+.text-button{border:0;background:none;min-height:44px;padding:10px 0;font-family:var(--mono);font-size:10px;letter-spacing:.02em}
+#motion-toggle{display:flex;align-items:center;gap:7px}
+#motion-toggle::before{content:"";width:6px;height:6px;border:1px solid var(--ink);border-radius:50%}
+html[data-motion="on"] #motion-toggle::before{background:var(--ink)}
+.menu-toggle{display:none}
+.hero{display:grid;grid-template-columns:minmax(330px,.78fr) minmax(550px,1.22fr);min-height:calc(100svh - 88px);border-bottom:1px solid var(--line)}
+.hero-copy{padding:clamp(65px,9vh,120px) 0 50px var(--pad);display:flex;flex-direction:column;align-items:flex-start;position:relative;z-index:2}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.065em;line-height:1.8;display:flex;align-items:center;gap:11px;margin:0 0 42px}
+.eyebrow::before{content:"";width:6px;height:6px;background:var(--brass)}
+h1{font-family:var(--serif);font-size:clamp(60px,6.3vw,99px);font-weight:400;line-height:1.1;letter-spacing:-.065em;margin:0}
+h1 em{font-weight:400;color:#79663f}
+.hero-description{font-size:14px;line-height:2.05;max-width:29em;margin:33px 0 0;color:#58604f}
+.hero-actions{display:flex;gap:26px;margin-top:36px;align-items:center}
+.hero-actions a{font-size:12px;padding:11px 0;border-bottom:1px solid var(--ink)}
+.hero-actions a:last-child{color:#72775f;border-color:transparent}
+.hero-actions a:hover{border-color:var(--ink)}
+.hero-note{margin-top:auto;padding-top:48px;font-family:var(--mono);font-size:9px;line-height:1.9;color:#70765f;letter-spacing:.025em}
+.hero-media{position:relative;overflow:hidden;background:#eeece4;min-height:650px}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:64% center;transform-origin:64% 48%}
+html[data-motion="on"] .hero-media img{animation:hero-in 1.15s cubic-bezier(.22,1,.36,1) both}
+html[data-motion="on"] .hero-copy>*{animation:copy-in .75s .12s cubic-bezier(.22,1,.36,1) both}
+html[data-motion="on"] .hero-copy>*:nth-child(2){animation-delay:.2s}
+html[data-motion="on"] .hero-copy>*:nth-child(3){animation-delay:.28s}
+html[data-motion="on"] .hero-copy>*:nth-child(4){animation-delay:.36s}
+@keyframes hero-in{from{opacity:.2;transform:scale(1.065)}to{opacity:1;transform:scale(1)}}
+@keyframes copy-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-caption{position:absolute;right:24px;bottom:23px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:#5c624f}
+.intro{padding:clamp(100px,12vw,175px) var(--pad);display:grid;grid-template-columns:.65fr 1.45fr 1fr;gap:clamp(25px,5vw,88px);border-bottom:1px solid var(--line)}
+.section-index{font-family:var(--mono);font-size:10px;letter-spacing:.055em;line-height:1.8}
+.intro h2,.material-copy h2,.usage h2,.configure h2,.faq h2{font-family:var(--serif);font-size:clamp(40px,4.6vw,70px);font-weight:400;line-height:1.2;letter-spacing:-.055em;margin:0}
+.intro-text{font-size:14px;line-height:2.1;color:#58604e;margin:7px 0 0}
+.read-time{padding:90px var(--pad);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(35px,6vw,110px);align-items:center;border-bottom:1px solid var(--line)}
+.read-time h2{font-family:var(--serif);font-size:clamp(40px,4.8vw,72px);font-weight:400;letter-spacing:-.055em;line-height:1.2;margin:0 0 24px}
+.read-time p{font-size:13px;line-height:2;color:#59634f;max-width:31em}
+.ring-selector{display:flex;gap:8px;flex-wrap:wrap;margin:27px 0 21px}
+.ring-selector button{border:1px solid var(--line);background:transparent;min-height:44px;padding:10px 14px;font-size:11px}
+.ring-selector button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#ring-title{font-family:var(--serif);font-size:27px;font-weight:400;letter-spacing:-.035em;margin:0 0 9px}
+#ring-copy{margin:0}
+.orbit-panel{position:relative;border-left:1px solid var(--line);padding-left:clamp(20px,4vw,60px)}
+#orbit-diagram{width:100%;max-height:600px;overflow:visible}
+#orbit-diagram .orbit{fill:none;stroke:#6a715f;stroke-width:1.35;transform-origin:300px 300px;transition:stroke .3s,stroke-width .3s}
+#orbit-diagram .orbit.active{stroke:#977c45;stroke-width:2.2}
+#orbit-diagram .guide{fill:none;stroke:#9da18d;stroke-width:.65;stroke-dasharray:2 6}
+#orbit-diagram text{font-family:Consolas,monospace;font-size:10px;fill:#69715b;letter-spacing:.05em}
+.time-scrubber{display:grid;grid-template-columns:auto 1fr auto;gap:15px;align-items:center;margin-top:15px;font-size:11px}
+.time-scrubber output{font-family:var(--mono);font-size:11px;min-width:54px;text-align:right}
+input[type="range"]{width:100%;accent-color:#8d7547;min-height:26px;cursor:pointer}
+.live-control{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:11px;color:#687157}
+.live-control input{accent-color:#7b683d;width:15px;height:15px}
+.local-time{position:absolute;right:22px;top:16px;font-family:var(--mono);font-size:9px;color:#727a61;line-height:1.8;text-align:right}
+.cinema{height:310svh;position:relative;background:var(--dark)}
+.cinema-stage{height:100svh;min-height:640px;position:sticky;top:0;overflow:hidden;background:var(--dark)}
+.cinema-photo{position:absolute;inset:0;overflow:hidden;transform-origin:66% 47%}
+.cinema-photo img{width:100%;height:100%;object-fit:cover;object-position:64% 47%;transform-origin:66% 47%}
+.cinema-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,31,23,.8),rgba(24,31,23,.12) 55%,transparent);opacity:0;pointer-events:none}
+.cinema-top{position:absolute;top:34px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:20px;z-index:2;font-family:var(--mono);font-size:10px;color:#e6e7d8;letter-spacing:.045em}
+#phase-number{font-size:29px;font-weight:400;letter-spacing:-.07em}
+.cinema-copy{position:absolute;z-index:2;left:var(--pad);bottom:105px;max-width:435px;color:#f2f0e5}
+.cinema-copy span{font-family:var(--mono);font-size:10px;letter-spacing:.06em}
+.cinema-copy h2{font-family:var(--serif);font-weight:400;font-size:clamp(45px,5.1vw,78px);letter-spacing:-.06em;line-height:1.15;margin:17px 0 20px}
+.cinema-copy p{font-size:13px;line-height:1.95;color:#d1d9c4;max-width:32em;margin:0}
+.cinema-nav{position:absolute;right:var(--pad);bottom:40px;z-index:3;display:flex;border:1px solid #a2af91}
+.cinema-nav button{border:0;border-right:1px solid #a2af91;background:transparent;color:#e6e7d8;padding:13px 17px;min-height:44px;font-size:11px}
+.cinema-nav button:last-child{border-right:0}
+.cinema-nav button[aria-current="true"]{background:#e6e7d8;color:var(--dark)}
+.cinema-meter{position:absolute;left:var(--pad);right:var(--pad);bottom:43px;height:1px;background:#a2af91;transform-origin:left;z-index:2;max-width:34%}
+.cinema-note{position:absolute;left:var(--pad);bottom:17px;font-family:var(--mono);font-size:9px;color:#b6c2a5;z-index:2}
+.materials{display:grid;grid-template-columns:1.2fr .8fr;background:var(--dark);color:var(--paper)}
+.material-visual{min-height:670px;position:relative;overflow:hidden;background:#e9e6dc}
+.material-visual img{width:100%;height:100%;object-fit:cover;object-position:64% 47%}
+.material-caption{position:absolute;left:24px;bottom:22px;font-family:var(--mono);font-size:9px;color:#535c46;letter-spacing:.04em}
+.material-copy{padding:90px var(--pad);display:flex;flex-direction:column;justify-content:center}
+.material-copy .section-index{color:#b7c1a5}
+.material-copy h2{font-size:clamp(39px,4.3vw,65px)}
+.material-copy>p{font-size:13px;line-height:2;color:#c0cbb1;margin:25px 0 29px}
+.finish-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:25px}
+.finish-options button{border:1px solid #8a987b;background:transparent;color:var(--paper);padding:11px 15px;min-height:44px;font-size:11px}
+.finish-options button[aria-pressed="true"]{background:var(--paper);border-color:var(--paper);color:var(--dark)}
+#finish-description{font-size:12px;line-height:1.95;color:#bdc9ac;margin:0}
+.usage{padding:105px var(--pad);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,8vw,140px);border-bottom:1px solid var(--line)}
+.usage-intro{font-size:13px;line-height:2;color:#5a654f;max-width:31em;margin-top:26px}
+.usage-tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:25px}
+.usage-tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:13px 17px;min-height:44px;font-size:11px}
+.usage-tabs button:first-child{padding-left:0}
+.usage-tabs button[aria-selected="true"]{border-bottom-color:var(--ink)}
+.usage-panel h3{font-family:var(--serif);font-size:29px;font-weight:400;letter-spacing:-.035em;margin:0 0 16px}
+.usage-panel p{font-size:13px;line-height:2.05;color:#536049;margin:0 0 18px}
+.usage-panel ul{font-size:12px;line-height:2;padding-left:18px;color:#536049}
+.specification{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,130px);padding:95px var(--pad);background:var(--dark);color:var(--paper)}
+.specification h2{font-family:var(--serif);font-size:clamp(40px,4.5vw,67px);font-weight:400;line-height:1.2;letter-spacing:-.05em;margin:0}
+.specification .section-index{color:#b8c3a5}
+.spec-note{font-size:12px;line-height:1.95;color:#b7c3a8;max-width:28em;margin-top:24px}
+.spec-table{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.spec-table div{border-top:1px solid #58624c;padding:18px 0}
+.spec-table dt{font-family:var(--mono);font-size:9px;color:#aebd9b;letter-spacing:.04em}
+.spec-table dd{margin:8px 0 0;font-size:12px;line-height:1.8}
+.configure{padding:95px var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,6vw,100px);align-items:center}
+.configure h2{margin-bottom:20px}
+.configure-intro{font-size:13px;line-height:2;color:#5c654f;max-width:31em;margin:0 0 26px}
+.range-row{display:grid;grid-template-columns:75px 1fr 51px;gap:16px;align-items:center;margin:23px 0;font-size:12px}
+.range-row output{font-family:var(--mono);font-size:11px;text-align:right}
+.config-actions{display:flex;gap:21px;align-items:center;flex-wrap:wrap;margin-top:29px}
+.primary-action{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:13px 17px;min-height:44px;font-size:11px}
+.secondary-action{border:0;border-bottom:1px solid var(--ink);background:none;padding:10px 0;min-height:44px;font-size:11px}
+.config-note{font-family:var(--mono);font-size:9px;line-height:1.9;color:#6d755e;margin-top:22px}
+.faq{padding:90px var(--pad) 110px;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(35px,7vw,120px);border-top:1px solid var(--line)}
+.faq-list{border-top:1px solid var(--ink)}
+.faq-list details{border-bottom:1px solid var(--line);padding:0}
+.faq-list summary{list-style:none;cursor:pointer;padding:22px 0;font-size:14px;display:flex;justify-content:space-between;gap:20px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";font-family:var(--mono);font-size:17px;color:#7c805f}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list details p{font-size:13px;line-height:2;color:#58634c;margin:0 0 23px;max-width:58em}
+.site-footer{padding:29px var(--pad);display:flex;justify-content:space-between;gap:30px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;line-height:1.9;color:#69735a}
+.site-footer a{border-bottom:1px solid #939a7e;padding-bottom:4px}
+::view-transition-old(material-product),::view-transition-new(material-product){animation-duration:.46s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+html[data-motion="off"] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-motion="off"] .cinema{height:100svh}
+html[data-motion="off"] .cinema-stage{position:relative}
+@media(min-width:1700px){.hero-copy{max-width:520px}.hero-description{font-size:16px}.cinema-copy{max-width:520px}}
+@media(max-width:1100px){
+  .brand small{display:none}.site-header{gap:18px}.site-nav{gap:21px}.header-actions{gap:16px}
+  .hero{grid-template-columns:minmax(310px,.8fr) minmax(440px,1.2fr)}h1{font-size:clamp(55px,6.5vw,76px)}
+  .hero-description{font-size:13px}.hero-actions{gap:19px}
+  .intro{grid-template-columns:.4fr 1.5fr 1fr;gap:30px}.read-time{gap:35px}.orbit-panel{padding-left:20px}
+  .material-copy{padding-top:65px;padding-bottom:65px}.material-visual{min-height:620px}.usage{gap:55px}.configure{gap:45px}
+}
+@media(max-width:780px){
+  .site-header{height:72px;gap:14px}.brand{font-size:31px}.header-actions{gap:16px}.text-button{font-size:9px}
+  .site-nav{display:none;position:absolute;left:var(--pad);right:var(--pad);top:70px;padding:7px 20px;background:var(--paper);border:1px solid var(--line);box-shadow:5px 5px 0 rgba(39,42,34,.07);flex-direction:column;align-items:stretch;gap:0}
+  .site-nav.open{display:flex}.site-nav a{padding:13px 0;border-bottom:1px solid var(--line)}.site-nav a:last-child{border:0}.menu-toggle{display:block}
+  .hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding-top:50px;padding-bottom:44px}.eyebrow{margin-bottom:27px}h1{font-size:clamp(53px,11vw,76px)}.hero-description{font-size:13px;max-width:32em;margin-top:24px}.hero-actions{margin-top:23px}.hero-note{padding-top:29px}.hero-media{min-height:480px}.hero-media img{object-position:64% center}.hero-caption{font-size:8px;right:17px;bottom:16px}
+  .intro{grid-template-columns:1fr;gap:25px;padding-top:80px;padding-bottom:80px}.intro-text{font-size:13px}.intro h2{font-size:44px}
+  .read-time{grid-template-columns:1fr;padding-top:65px;padding-bottom:65px;gap:43px}.read-time h2{font-size:43px}.orbit-panel{border-left:0;border-top:1px solid var(--line);padding:37px 0 0}.local-time{top:17px}.time-scrubber{font-size:10px}
+  .cinema-copy{left:var(--pad);right:var(--pad);bottom:112px;max-width:400px}.cinema-copy h2{font-size:47px}.cinema-copy p{font-size:12px}.cinema-nav{bottom:26px}.cinema-meter{bottom:31px;max-width:45%}.cinema-note{font-size:8px;bottom:11px}.cinema-top{top:24px;font-size:9px}
+  .materials{grid-template-columns:1fr}.material-visual{min-height:490px}.material-copy{padding-top:65px;padding-bottom:65px}.material-copy h2{font-size:44px}
+  .usage{grid-template-columns:1fr;padding-top:75px;padding-bottom:75px;gap:43px}.usage h2{font-size:44px}.usage-intro{margin-top:19px}.usage-tabs button{padding-left:12px;padding-right:12px}.usage-tabs button:first-child{padding-left:0}
+  .specification{grid-template-columns:1fr;gap:42px;padding-top:73px;padding-bottom:73px}.specification h2{font-size:44px}.spec-table dd{font-size:11px}
+  .configure{grid-template-columns:1fr;padding-top:70px;padding-bottom:70px;gap:40px}.configure h2{font-size:43px}.range-row{grid-template-columns:62px 1fr 46px;gap:12px}
+  .faq{grid-template-columns:1fr;padding-top:65px;padding-bottom:80px;gap:36px}.faq h2{font-size:44px}.faq-list summary{font-size:13px}.faq-list details p{font-size:12px}.site-footer{flex-direction:column;gap:18px}
+}
+@media(max-width:420px){.header-actions{gap:12px}.hero-media{min-height:420px}.hero-copy{padding-top:43px}.cinema-copy h2{font-size:41px}.material-visual{min-height:420px}.spec-table{gap:0 17px}}
+@media print{
+  @page{margin:18mm}
+  body{background:white;color:black;font-size:11pt}
+  .site-header,.hero,.intro,.read-time,.cinema,.materials,.usage,.configure,.faq,.site-footer,.skip-link{display:none!important}
+  .specification{display:block;background:white;color:black;padding:0}
+  .specification .section-index,.spec-note,.spec-table dt{color:#333}
+  .spec-table div{break-inside:avoid;border-color:#999}
+  .spec-table dd{font-size:11pt}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#intro">跳过摄影与动效，阅读完整内容</a>
+<header class="site-header">
+  <a class="brand" href="#top">GYRE<small>ORBITAL TIMEPIECE / 001</small></a>
+  <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="#read-time">读时</a><a href="#sequence">结构</a><a href="#materials">材质</a><a href="#usage">使用</a><a href="#configure">配置</a></nav>
+  <div class="header-actions"><button class="text-button" id="motion-toggle" aria-pressed="false">MOTION OFF</button><button class="text-button menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button></div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">GYRE / ORBITAL TIMEPIECE</p>
+      <h1 id="hero-title">时间，<br><em>有了轨迹。</em></h1>
+      <p class="hero-description">一圈小时，一圈分钟，一圈秒。GYRE 把读取时间这件事，变成观察三条轨道如何经过。</p>
+      <div class="hero-actions"><a href="#sequence">看见它的结构 ↓</a><a href="#materials">选择你的材质 ↗</a></div>
+      <p class="hero-note">ORIGINAL OBJECT / CONCEPT 001<br>不是一块屏幕，也不只是一张图片。</p>
+    </div>
+    <div class="hero-media"><img id="hero-image" src="images/gyre_hero_qwen_01.webp" alt="暖色工作室中的 GYRE 三轨桌面钟，金属轨道围绕石墨球体，投下柔和阴影" width="1216" height="832" fetchpriority="high" decoding="async"><span class="hero-caption">STUDIO STUDY 01 / ORIGINAL GENERATED IMAGE</span></div>
+  </section>
+
+  <section class="intro" id="intro" aria-labelledby="intro-title">
+    <div class="section-index">01 / A DIFFERENT WAY TO READ</div>
+    <h2 id="intro-title">让每一秒，<br>都有可以看见的轨迹。</h2>
+    <p class="intro-text">我们不缺一个更亮的数字。我们需要的是对时间的感受：小时缓慢，分钟流动，秒从不停下。GYRE 把它们拆成三个独立轨道，让每种节奏都有自己的位置。</p>
+    <p class="intro-text">不用先学习复杂规则。外圈是小时，中圈是分钟，内圈是秒。金色标记走到哪里，时间就经过哪里。</p>
+  </section>
+
+  <section class="read-time" id="read-time" aria-labelledby="read-title">
+    <div>
+      <div class="section-index">02 / HOW TO READ</div>
+      <h2 id="read-title">三条轨道，<br>三种时间。</h2>
+      <p>点击一条轨道，看看它如何告诉你时间。拖动时间轴，也可以把时间停在一个你想观察的瞬间。</p>
+      <div class="ring-selector" aria-label="选择要理解的轨道"><button data-ring="hours" aria-pressed="true">外圈 · 小时</button><button data-ring="minutes" aria-pressed="false">中圈 · 分钟</button><button data-ring="seconds" aria-pressed="false">内圈 · 秒</button></div>
+      <h3 id="ring-title">外圈，小时。</h3>
+      <p id="ring-copy">十二个小时围成一圈。金色标记所在的位置，就是当前的小时。它移动得最慢，也最适合远远地看。</p>
+      <div class="time-scrubber"><label for="time-scrubber">观察时刻</label><input id="time-scrubber" type="range" min="0" max="1439" value="600" step="1"><output id="preview-time" for="time-scrubber">10:00</output></div>
+      <label class="live-control" for="live-time"><input id="live-time" type="checkbox" checked>跟随设备时间 / <span id="local-time">--:--:--</span></label>
+    </div>
+    <div class="orbit-panel">
+      <svg id="orbit-diagram" viewBox="0 0 600 600" role="img" aria-label="三条轨道上的时间标记，随当前或所选时刻变化">
+        <g class="guide"><circle cx="300" cy="300" r="4"/><path d="M300 60V92M300 508V540M60 300H92M508 300H540"/></g>
+        <ellipse class="orbit active" id="orbit-hours" cx="300" cy="300" rx="216" ry="96" transform="rotate(-18 300 300)"/>
+        <ellipse class="orbit" id="orbit-minutes" cx="300" cy="300" rx="144" ry="190" transform="rotate(38 300 300)"/>
+        <ellipse class="orbit" id="orbit-seconds" cx="300" cy="300" rx="69" ry="131" transform="rotate(-43 300 300)"/>
+        <g id="hour-marker"><circle r="8" fill="#ac8642"/><circle r="3" fill="#f5e6b6"/></g>
+        <g id="minute-marker"><circle r="6" fill="#ac8642"/></g>
+        <g id="second-marker"><circle r="4.5" fill="#ac8642"/></g>
+        <text x="40" y="65">HOURS</text><text x="457" y="107">MINUTES</text><text x="447" y="515">SECONDS</text>
+        <text x="279" y="307" fill="#687157" font-size="12">GYRE</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="cinema" id="sequence" aria-label="从整体到轨道细节的连续摄影">
+    <div class="cinema-stage">
+      <div class="cinema-photo" id="cinema-photo"><img id="cinema-image" src="images/gyre_hero_qwen_01.webp" alt="镜头从整体轨道钟推进到金属轨道与时间标记" width="1216" height="832" loading="lazy" decoding="async"></div>
+      <div class="cinema-shade" id="cinema-shade"></div>
+      <div class="cinema-top"><span>03 / THE ANATOMY OF A MOMENT</span><span><strong id="phase-number">000</strong> / 100</span></div>
+      <div class="cinema-copy"><span id="scene-label">01 / THE OBJECT</span><h2 id="scene-title">先看见一个整体。</h2><p id="scene-description">它不是一组无关的圆环。同一个中心、同一个底座、同一个时间，让它们成为一件完整的物体。</p></div>
+      <div class="cinema-nav" aria-label="选择摄影与结构阶段"><button data-phase="0" aria-current="true">整体</button><button data-phase="0.52" aria-current="false">轨道</button><button data-phase="1" aria-current="false">细节</button></div>
+      <div class="cinema-meter" id="phase-meter"></div>
+      <div class="cinema-note">SCROLL TO OBSERVE / 向下滚动，靠近每一层</div>
+    </div>
+  </section>
+
+  <section class="materials" id="materials" aria-labelledby="material-title">
+    <div class="material-visual"><img id="material-image" src="images/gyre_hero_qwen_01.webp" alt="雾银版本 GYRE 轨道钟的同构图材质展示" width="1216" height="832" loading="lazy" decoding="async"><span class="material-caption">SAME OBJECT. SAME LIGHT. DIFFERENT CHARACTER.</span></div>
+    <div class="material-copy">
+      <div class="section-index">04 / MATERIAL & CHARACTER</div>
+      <h2 id="material-title">一圈反光，<br>材料的性格。</h2>
+      <p>保持产品与机位不变，以局部调色比较金属表面的色彩方案。这里展示的是材质与色彩示意，不是三种物理材料的认证，也不会用滤镜掩盖结构差异。</p>
+      <div class="finish-options" aria-label="选择材质"><button data-finish="0" aria-pressed="true">雾银</button><button data-finish="1" aria-pressed="false">石墨</button><button data-finish="2" aria-pressed="false">黄铜</button></div>
+      <p id="finish-description">雾银把光线留给轮廓。金属边缘清晰，却不抢走中心石墨球体的重量感。适合明亮、安静的空间。</p>
+    </div>
+  </section>
+
+  <section class="usage" id="usage" aria-labelledby="usage-title">
+    <div><div class="section-index">05 / IN EVERYDAY LIFE</div><h2 id="usage-title">不需要说明书，<br>也能开始。</h2><p class="usage-intro">一只好的时间仪器，不应该先要求你下载一个应用。放稳、看懂、选择合适的光，剩下的交给每一条轨道。</p></div>
+    <div>
+      <div class="usage-tabs" role="tablist" aria-label="使用步骤"><button role="tab" id="tab-0" aria-selected="true" aria-controls="panel-0" data-step="0">01 放稳</button><button role="tab" id="tab-1" aria-selected="false" aria-controls="panel-1" data-step="1">02 读懂</button><button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-step="2">03 相处</button></div>
+      <div class="usage-panel" id="panel-0" role="tabpanel" aria-labelledby="tab-0" data-panel="0"><h3>先给它一个稳定的位置。</h3><p>放在平整的桌面、书架或床头。让外圈完整进入视线，不必贴近，也能辨认时间。</p><ul><li>保留轨道周围的空隙，不被书本或杯子遮挡。</li><li>侧面自然光能帮助你看清金属层次。</li><li>概念模型不包含实际摆放安全认证。</li></ul></div>
+      <div class="usage-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" data-panel="1" hidden><h3>先看外圈，再看内圈。</h3><p>外圈读小时，中圈读分钟，内圈读秒。三个金色标记不是装饰，它们分别属于不同的时间周期。</p><ul><li>小时看大致方向即可，不需要逐格细数。</li><li>分钟看中间轨道的标记。</li><li>想观察某个瞬间，回到上方时间轴自由调整。</li></ul></div>
+      <div class="usage-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" data-panel="2" hidden><h3>让光线成为使用的一部分。</h3><p>白天看金属的反射，夜晚看金色标记。背光只改变示意标记，不伪装成真实灯具性能。</p><ul><li>用干燥软布清洁表面，不使用研磨剂。</li><li>背光与倾角可在下方配置并保存。</li><li>概念维护建议不代表量产保养要求。</li></ul></div>
+    </div>
+  </section>
+
+  <section class="specification" id="specification" aria-labelledby="spec-title">
+    <div><div class="section-index">06 / CONCEPT SPECIFICATION</div><h2 id="spec-title">概念可以被看见，<br>也可以被说清楚。</h2><p class="spec-note">以下参数用于交互演示，不是量产规格，也不构成材质认证、性能保证或销售承诺。</p></div>
+    <dl class="spec-table"><div><dt>FORM</dt><dd>三轨同轴桌面钟</dd></div><div><dt>OUTER RING</dt><dd>小时轨道 · 12 个时间位置</dd></div><div><dt>MIDDLE RING</dt><dd>分钟轨道 · 独立周期</dd></div><div><dt>INNER RING</dt><dd>秒轨道 · 连续时间标记</dd></div><div><dt>CONCEPT FINISH</dt><dd>雾银 / 石墨 / 黄铜</dd></div><div><dt>CONCEPT RATIO</dt><dd>底座直径 ≈ 外环直径 × 1.1</dd></div><div><dt>DISPLAY</dt><dd>三条轨道与金色时间标记</dd></div><div><dt>EXPORT</dt><dd>材质、背光、倾角、观察时刻 · JSON</dd></div><div><dt>POWER</dt><dd>概念未定，不提供虚构续航数据</dd></div><div><dt>AVAILABILITY</dt><dd>概念演示，不提供订购</dd></div></dl>
+  </section>
+
+  <section class="configure" id="configure" aria-labelledby="config-title">
+    <div><div class="section-index">07 / SAVE YOUR CONFIGURATION</div><h2 id="config-title">把你的观察方式，<br>保存下来。</h2><p class="configure-intro">选择材质、调整背光与示意轨道的倾角。产品卡会记录你的选择和观察时刻，下载后可以真实打开核对。</p><div class="config-actions"><button class="primary-action" id="download-button">下载概念产品卡 ↓</button><button class="secondary-action" id="print-button">打印概念规格 ↗</button></div><p class="config-note">不含购买链接、个人信息或隐藏请求。<br>文件只保存你主动选择的配置。</p></div>
+    <div><label class="range-row" for="glow-slider"><span>背光</span><input id="glow-slider" type="range" min="0" max="1.5" step="0.05" value="1"><output id="glow-value" for="glow-slider">1.00×</output></label><label class="range-row" for="tilt-slider"><span>示意倾角</span><input id="tilt-slider" type="range" min="0" max="1" step="0.01" value="0.3"><output id="tilt-value" for="tilt-slider">30%</output></label><div class="range-row"><span>当前材质</span><span id="config-finish">雾银</span><span>可切换</span></div></div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <div><div class="section-index">08 / QUESTIONS, ANSWERED</div><h2 id="faq-title">把概念与真实，<br>也说清楚。</h2></div>
+    <div class="faq-list">
+      <details><summary>外圈、中圈和内圈分别代表什么？</summary><p>外圈是小时，中圈是分钟，内圈是秒。金色标记的位置对应当前或所选时间。页面上方的互动图可以单独选中每条轨道，也可以用时间轴观察任意时刻。</p></details>
+      <details><summary>这是一只可以购买的钟吗？</summary><p>不是。GYRE 是用于展示原创设计与交互方式的虚构产品概念，没有真实售价、库存、品牌历史、客户评价或订购入口。页面中的材质与规格均为概念参数。</p></details>
+      <details><summary>产品图片来自真实照片或外部网站吗？</summary><p>不是。主视觉和材质版本由本机 Qwen-Image-2.1 生成，并经过实际查看。它们不是第三方网站照片，也不对应真实在售产品。使用生成影像是为了保持同一产品、光线和构图的一致性。色彩版本在原图基础上做局部调色，明确作为色彩方案示意，不冒充物理材质重渲染。</p></details>
+      <details><summary>一定要允许动画或使用 WebGL 吗？</summary><p>不需要。这个版本没有 WebGL 依赖。关闭动效后，所有图片、读时说明、材质切换、FAQ、配置和下载仍然可用。摄影推进也可以改为手动选择阶段。</p></details>
+      <details><summary>下载的产品卡包含什么？</summary><p>包含所选材质、背光、示意倾角、观察时刻，以及明确的概念声明。它是本地生成的 JSON 文件，不包含账户、订单或个人信息，也不会上传到服务器。</p></details>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><span>GYRE / ORIGINAL CONCEPT OBJECT / 2026<br>原创生成影像与代码，不使用第三方照片或商业字体。</span><span>虚构概念演示，不提供订购，不采集个人信息。<br><a href="#top">回到首屏 ↑</a>　<a href="#configure">保存配置 ↗</a></span></footer>
+<script>
+const root=document.documentElement;
+const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+const motionParam=new URLSearchParams(location.search).get('motion');
+let motionOn=motionParam==='on'||(motionParam!=='off'&&!motionQuery.matches);
+let phase=0,phaseTarget=0,frame=0,lastTime=0,stageVisible=true,finish=0,glow=1,tilt=.3,liveTime=true,previewMinutes=600,panX=0,panY=0;
+const heroImage=document.getElementById('hero-image');
+heroImage.addEventListener('animationend',()=>{heroImage.style.animation='none';});
+const stage=document.getElementById('sequence');
+const cinemaPhoto=document.getElementById('cinema-photo');
+const cinemaShade=document.getElementById('cinema-shade');
+const sceneData=[
+  {label:'01 / THE OBJECT',title:'先看见，<br>一个整体。',description:'它不是一组无关的圆环。同一个中心、同一个底座、同一个时间，让它们成为一件完整的物体。'},
+  {label:'02 / THREE ORBITS',title:'再看见，<br>三个周期。',description:'外圈小时，中圈分钟，内圈秒。靠近以后，每条轨道不再只是造型，而是不同速度的时间。'},
+  {label:'03 / THE DETAILS',title:'最后，<br>看见材质。',description:'每一道反光都有方向，每一处接触都有阴影。产品摄影让结构真实存在，而不是停留在一张技术图里。'}
+];
+const ringData={
+  hours:{title:'外圈，小时。',copy:'十二个小时围成一圈。金色标记所在的位置，就是当前的小时。它移动得最慢，也最适合远远地看。'},
+  minutes:{title:'中圈，分钟。',copy:'六十分钟组成完整的一圈。中圈的标记把一小时拆成可以感知的片段，不快，也不静止。'},
+  seconds:{title:'内圈，秒。',copy:'最内圈的节奏最快。每一次位置变化都在提醒你，时间不是一张静止的图片，而是正在发生的过程。'}
+};
+const finishes=[
+  {name:'雾银',image:'images/gyre_hero_qwen_01.webp',description:'雾银把光线留给轮廓。金属边缘清晰，却不抢走中心石墨球体的重量感。适合明亮、安静的空间。'},
+  {name:'石墨',image:'images/gyre_graphite.webp',description:'石墨让外圈退后一步。黑色钢面与中心球体形成连续的整体，只留下边缘的反光和金色标记。适合克制、深色线条的空间。'},
+  {name:'黄铜',image:'images/gyre_brass.webp',description:'黄铜把温度带回金属。暖色光泽与时间标记呼应，让机械结构多了一层柔和。适合木质、织物与暖色灯光。'}
+];
+const clamp=value=>Math.max(0,Math.min(1,value));
+const motionButton=document.getElementById('motion-toggle');
+const menuButton=document.getElementById('menu-toggle');
+const siteNav=document.getElementById('site-nav');
+function closeMenu(){siteNav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}
+menuButton.addEventListener('click',()=>{const open=siteNav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
+siteNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
+  const target=document.getElementById(link.getAttribute('href').slice(1));
+  if(!target)return;
+  event.preventDefault();
+  history.pushState(null,'',link.href);
+  target.scrollIntoView({behavior:'instant',block:'start'});
+}));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
+function setMotion(on){
+  motionOn=on;
+  root.dataset.motion=on?'on':'off';
+  motionButton.textContent=on?'MOTION ON':'MOTION OFF';
+  motionButton.setAttribute('aria-pressed',String(on));
+  const url=new URL(location.href);
+  url.searchParams.set('motion',on?'on':'off');
+  history.replaceState(null,'',url);
+  if(!on){panX=panY=0;heroImage.style.transform='';phase=phaseTarget;}
+  readScroll();
+}
+motionButton.addEventListener('click',()=>setMotion(!motionOn));
+motionQuery.addEventListener('change',event=>{if(!new URLSearchParams(location.search).has('motion'))setMotion(!event.matches);});
+function updateCaption(){
+  const index=phase>=.76?2:phase>=.36?1:0;
+  const data=sceneData[index];
+  document.getElementById('scene-label').textContent=data.label;
+  document.getElementById('scene-title').innerHTML=data.title;
+  document.getElementById('scene-description').textContent=data.description;
+  document.getElementById('phase-number').textContent=String(Math.round(phase*100)).padStart(3,'0');
+  document.getElementById('phase-meter').style.transform=`scaleX(${Math.max(.015,phase)})`;
+  cinemaShade.style.opacity=String(.42+phase*.58);
+  document.querySelectorAll('[data-phase]').forEach(button=>button.setAttribute('aria-current',String(Number(button.dataset.phase)===[0,.52,1][index])));
+}
+function render(){
+  cinemaPhoto.style.transform=`translate(${-phase*13}%,${phase*3}%) scale(${1+phase*1.05})`;
+  cinemaPhoto.style.clipPath=`inset(${phase*3}% ${phase*4}% ${phase*3}% ${phase*4}%)`;
+  updateCaption();
+}
+function animate(now){
+  frame=0;
+  if(!motionOn||!stageVisible||document.hidden)return;
+  const dt=lastTime?Math.min(64,now-lastTime):16;
+  lastTime=now;
+  phase+=(phaseTarget-phase)*(1-Math.exp(-dt/105));
+  if(Math.abs(phaseTarget-phase)<.0004)phase=phaseTarget;
+  render();
+  if(Math.abs(phaseTarget-phase)>.0001)frame=requestAnimationFrame(animate);
+}
+function requestRender(){
+  if(frame){cancelAnimationFrame(frame);frame=0;}
+  lastTime=0;
+  if(motionOn&&stageVisible&&!document.hidden)frame=requestAnimationFrame(animate);
+  else{phase=phaseTarget;render();}
+}
+function readScroll(){const range=Math.max(1,stage.offsetHeight-innerHeight);phaseTarget=clamp((scrollY-stage.offsetTop)/range);requestRender();}
+function goPhase(value){const range=Math.max(1,stage.offsetHeight-innerHeight);phaseTarget=value;if(motionOn)scrollTo({top:stage.offsetTop+range*value,behavior:'instant'});else{phase=value;scrollTo({top:0,behavior:'instant'});}requestRender();}
+document.querySelectorAll('[data-phase]').forEach(button=>button.addEventListener('click',()=>goPhase(Number(button.dataset.phase))));
+new IntersectionObserver(entries=>{stageVisible=entries[0].isIntersecting;requestRender();},{rootMargin:'80px'}).observe(stage);
+document.addEventListener('visibilitychange',requestRender);
+addEventListener('scroll',()=>{if(motionOn)readScroll();},{passive:true});
+heroImage.addEventListener('pointermove',event=>{
+  if(!motionOn||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const rect=heroImage.getBoundingClientRect();
+  panX=((event.clientX-rect.left)/rect.width-.5)*12;
+  panY=((event.clientY-rect.top)/rect.height-.5)*9;
+  heroImage.style.transform=`scale(1.035) translate(${panX}px,${panY}px)`;
+});
+heroImage.addEventListener('pointerleave',()=>{panX=panY=0;heroImage.style.transform='';});
+heroImage.addEventListener('pointerdown',()=>{if(motionOn)heroImage.style.transform=`scale(1.065) translate(${panX}px,${panY}px)`;});
+heroImage.addEventListener('pointerup',()=>{heroImage.style.transform='';});
+let activeRing='hours';
+function selectRing(name){
+  activeRing=name;
+  document.querySelectorAll('[data-ring]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.ring===name)));
+  document.getElementById('ring-title').textContent=ringData[name].title;
+  document.getElementById('ring-copy').textContent=ringData[name].copy;
+  document.getElementById('orbit-hours').classList.toggle('active',name==='hours');
+  document.getElementById('orbit-minutes').classList.toggle('active',name==='minutes');
+  document.getElementById('orbit-seconds').classList.toggle('active',name==='seconds');
+  updateMarkers();
+}
+document.querySelectorAll('[data-ring]').forEach(button=>button.addEventListener('click',()=>selectRing(button.dataset.ring)));
+function updateMarkers(){
+  const time=liveTime?new Date():new Date(2026,0,1,Math.floor(previewMinutes/60),previewMinutes%60);
+  const seconds=time.getHours()*3600+time.getMinutes()*60+time.getSeconds();
+  const configs=[['hour',216,96,-18,(seconds/43200)%1],['minute',144,190,38,(seconds/3600)%1],['second',69,131,-43,(seconds/60)%1]];
+  for(const [name,rx,ry,rotation,ratio] of configs){
+    const angle=ratio*Math.PI*2-Math.PI/2;
+    const x=300+Math.cos(angle)*rx;
+    const y=300+Math.sin(angle)*ry;
+    const marker=document.getElementById(`${name}-marker`);
+    marker.setAttribute('transform',`translate(${x} ${y}) rotate(${rotation} 300 300)`);
+    const circle=marker.querySelector('circle');
+    circle.style.opacity=String(.45+glow*.55);
+    circle.style.filter=glow>.05?`drop-shadow(0 0 ${glow*7}px rgba(172,134,66,${Math.min(.85,glow*.55)}))`:'none';
+  }
+  document.getElementById('local-time').textContent=liveTime?new Date().toLocaleTimeString('zh-CN',{hour12:false}):'手动观察';
+  document.getElementById('preview-time').textContent=`${String(Math.floor(previewMinutes/60)).padStart(2,'0')}:${String(previewMinutes%60).padStart(2,'0')}`;
+}
+document.getElementById('time-scrubber').addEventListener('input',event=>{previewMinutes=Number(event.target.value);liveTime=false;document.getElementById('live-time').checked=false;updateMarkers();});
+document.getElementById('live-time').addEventListener('change',event=>{liveTime=event.target.checked;updateMarkers();});
+setInterval(()=>{if(liveTime&&motionOn)updateMarkers();},1000);
+let finishRequest=0;
+async function selectFinish(index){
+  finish=index;
+  const request=++finishRequest;
+  const data=finishes[index];
+  document.querySelectorAll('[data-finish]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.finish)===index)));
+  const preload=new Image();
+  preload.src=data.image;
+  try{await preload.decode();}catch{}
+  if(request!==finishRequest)return;
+  const image=document.getElementById('material-image');
+  const update=()=>{
+    image.src=data.image;
+    image.alt=`${data.name}版本 GYRE 轨道钟的同构图材质展示`;
+    document.getElementById('finish-description').textContent=data.description;
+    document.getElementById('config-finish').textContent=data.name;
+  };
+  if(motionOn&&document.startViewTransition){
+    image.style.viewTransitionName='material-product';
+    const transition=document.startViewTransition(update);
+    transition.finished.catch(()=>{}).finally(()=>{image.style.viewTransitionName='';});
+  }else update();
+}
+document.querySelectorAll('[data-finish]').forEach(button=>button.addEventListener('click',()=>selectFinish(Number(button.dataset.finish))));
+function updateConfig(){
+  glow=Number(document.getElementById('glow-slider').value);
+  tilt=Number(document.getElementById('tilt-slider').value);
+  document.getElementById('glow-value').textContent=`${glow.toFixed(2)}×`;
+  document.getElementById('tilt-value').textContent=`${Math.round(tilt*100)}%`;
+  document.getElementById('orbit-diagram').style.transform=`perspective(900px) rotateX(${tilt*24-7}deg)`;
+  updateMarkers();
+}
+document.getElementById('glow-slider').addEventListener('input',updateConfig);
+document.getElementById('tilt-slider').addEventListener('input',updateConfig);
+const tabs=[...document.querySelectorAll('[data-step]')];
+const panels=[...document.querySelectorAll('[data-panel]')];
+function selectStep(index){
+  tabs.forEach(tab=>tab.setAttribute('aria-selected',String(Number(tab.dataset.step)===index)));
+  panels.forEach(panel=>{panel.hidden=Number(panel.dataset.panel)!==index;});
+}
+tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>selectStep(index));
+  tab.addEventListener('keydown',event=>{
+    if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;
+    event.preventDefault();
+    const next=(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    selectStep(next);tabs[next].focus();
+  });
+});
+document.getElementById('download-button').addEventListener('click',()=>{
+  const data={brand:'GYRE',concept:true,notForSale:true,notice:'虚构产品概念演示，参数不代表量产规格、认证或销售承诺。',configuration:{finish:finishes[finish].name,backlight:Number(glow.toFixed(2)),diagramTiltPercent:Math.round(tilt*100),timeMode:liveTime?'device':'manual',observedTime:liveTime?new Date().toISOString():`${String(Math.floor(previewMinutes/60)).padStart(2,'0')}:${String(previewMinutes%60).padStart(2,'0')}`},structure:{outerRing:'小时轨道 · 12 个时间位置',middleRing:'分钟轨道 · 独立周期',innerRing:'秒轨道 · 连续时间标记',baseRatio:'底座直径 ≈ 外环直径 × 1.1'},imageDisclosure:'主视觉与材质版本为本机 Qwen-Image-2.1 生成的原创概念影像。'};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');link.href=url;link.download=`gyre-${['silver','graphite','brass'][finish]}-concept.json`;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+document.getElementById('print-button').addEventListener('click',()=>window.print());
+setMotion(motionOn);
+selectRing('hours');
+updateConfig();
+updateCaption();
+</script>
+</body>
+</html>

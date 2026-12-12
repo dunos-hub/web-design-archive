@@ -1,0 +1,89 @@
+{
+  "mode": "signature",
+  "projectType": "experiment",
+  "business": {
+    "audience": "关注工业设计、机械时间仪器和完整产品叙事的用户",
+    "offer": "GYRE 轨道钟的摄影化产品展示、读时说明、材质配置与规格导出",
+    "proof": "不虚构品牌历史、销售数字、客户评价、奖项或认证；只展示原创影像与可操作内容",
+    "primaryAction": "选择材质并下载真实 JSON 概念产品卡，或打印概念规格",
+    "realContent": "虚构产品概念，明确不提供订购；原创生成影像与文案，概念规格不代表量产参数"
+  },
+  "brief": "GYRE 轨道钟的完整产品叙事站。用真实感的原创产品影像、编辑式排版与镜头语言表现三轨时间，提供足够丰富的设计、材质、使用、配置、规格与 FAQ 内容，不再用粗糙三维模型替代品牌视觉。",
+  "selected": "时间的镜头",
+  "decision": "以同一件产品的完整影像、结构近景和材质观察组成连续镜头，交互帮助理解，不让转场取代内容。",
+  "concepts": [
+    {
+      "name": "时间的镜头",
+      "metaphor": "镜头从整体产品走近三层时间轨道，最后停在材质与使用细节上。",
+      "contentReason": "小时、分钟和秒具有不同周期，镜头靠近哪一层，就能理解哪一种时间尺度。",
+      "signature": {
+        "protagonist": "同一件三轨桌面钟及其摄影化结构",
+        "sharedState": "整体影像 → 轨道近景 → 材质与配置",
+        "geometry": "镜头距离、真实图片裁切、标注位置和内容阅读顺序共同变化",
+        "typography": "标题建立品牌气质，标注与正文解释读时和使用，不做无意义扭曲",
+        "input": "滚动控制镜头，热点解释轨道，材质配置改变实际展示",
+        "keyFrames": ["留白充分的完整产品摄影", "同一产品的轨道近景", "可操作的材质与规格页面"]
+      },
+      "driver": ["scroll", "pointer", "button", "range", "real-time"],
+      "states": [
+        {"name": "整体", "visual": "完整产品与克制的品牌文字形成首屏。"},
+        {"name": "近景", "visual": "轨道、刻度和材质细节成为主角，并出现对应解释。"},
+        {"name": "使用", "visual": "配置、读时、规格、FAQ 与导出形成完整产品路径。"}
+      ],
+      "continuity": "同一产品的外观、光线与结构在所有镜头中保持一致，不能换成无关图片。",
+      "surprise": "一个产品可以被读懂，而不只是被观看和旋转。",
+      "inputResponse": "滚动决定镜头与信息层级，热点和配置改变用户实际看到的内容。",
+      "fallback": "减少动态时保留完整影像、热点说明和所有业务内容，无 WebGL 依赖。",
+      "performance": "优化实际图片尺寸，使用原生 CSS 与少量 JavaScript，无重型三维渲染。",
+      "scores": {"relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2}
+    },
+    {
+      "name": "一日光线",
+      "metaphor": "让同一产品经过清晨、正午和夜晚，而不是经过一组幻灯片。",
+      "contentReason": "时间会改变自然光和材料反射，这本身就是产品的使用体验。",
+      "signature": {
+        "protagonist": "被一天光线包围的轨道钟",
+        "sharedState": "清晨 → 正午 → 夜晚的光线进度",
+        "geometry": "太阳方向、接触阴影和产品明暗随时间变化",
+        "typography": "时间、色温和观察提示与光线状态同步",
+        "input": "拖动时间轴改变光线，滚动进入对应使用情境",
+        "keyFrames": ["清晨的暖色长影", "正午的清晰金属", "夜晚的轮廓与背光"]
+      },
+      "driver": ["range", "scroll", "real-time"],
+      "states": [
+        {"name": "白天", "visual": "暖光与真实投影勾出产品层次。"},
+        {"name": "夜晚", "visual": "环境安静下来，背光和时间标记成为主角。"}
+      ],
+      "continuity": "同一产品在一天中保持位置和身份不变。",
+      "surprise": "用户看到的是时间如何影响一件物品，而不只是时间数字。",
+      "inputResponse": "时间轴直接改变光影与使用情境。",
+      "fallback": "并列展示清晨、正午和夜晚的完整静态影像。",
+      "performance": "预生成有限状态图，不实时进行复杂光照计算。",
+      "scores": {"relevance": 2, "distinctiveness": 1, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2}
+    },
+    {
+      "name": "材质显影",
+      "metaphor": "把一块材料从模糊的表面逐步变成可以理解的工艺细节。",
+      "contentReason": "产品的价值不仅来自造型，也来自触感、加工、边缘和日常维护。",
+      "signature": {
+        "protagonist": "可近距离观察的金属表面与机械边缘",
+        "sharedState": "从整体轮廓到表面细节的观察进度",
+        "geometry": "图像观察区域、镜头放大和对应工艺说明共同变化",
+        "typography": "材质名称、加工细节和维护说明形成清晰阅读系统",
+        "input": "拖动观察范围，点击材料样本，滚动进入维护说明",
+        "keyFrames": ["完整表面", "边缘与加工纹理", "可理解的维护与配置"]
+      },
+      "driver": ["pointer", "range", "button"],
+      "states": [
+        {"name": "轮廓", "visual": "先看见产品完整的材质关系。"},
+        {"name": "细节", "visual": "观察真实的边缘、纹理与标记。"}
+      ],
+      "continuity": "观察区域始终属于同一产品部位，不跳到无关的抽象纹理。",
+      "surprise": "材料的细微处能够解释产品为什么值得被使用。",
+      "inputResponse": "用户控制观察范围与材料样本，不是播放材质视频。",
+      "fallback": "提供完整近景图片和工艺说明。",
+      "performance": "按需加载近景图，使用范围输入控制裁切。",
+      "scores": {"relevance": 2, "distinctiveness": 1, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2}
+    }
+  ]
+}

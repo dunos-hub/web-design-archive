@@ -1,7 +1,7 @@
 {
   "name": "web-design-archive",
-  "version": "1.1.0",
-  "description": "Content-first creative direction and unified motion systems with practical business foundations and real browser audits",
+  "version": "1.5.1",
+  "description": "Motion-first creative direction, semantic zoom, shared-element choreography, whole-scene transitions and real browser audits for original personal and commercial sites",
   "type": "module",
   "private": false,
   "license": "MIT",
@@ -9,12 +9,23 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node tools/check-concepts.mjs references/concepts-architecture.json && node tools/check-concepts.mjs assets/demo-fold/concepts.json && node --check tools/runtime.mjs && node --check tools/serve.mjs && node --check tools/audit.mjs && node --check tools/browser-audit.mjs && node --check tools/motion-audit.mjs && node --check tools/surface-audit.mjs && node --check tools/generate-demo-assets.mjs",
+    "test": "node tools/check-concepts.mjs references/concepts-architecture.json && node tools/check-concepts.mjs assets/demo-fold/concepts.json && node tools/check-concepts.mjs assets/demo-transitions/concepts.json && node tools/check-concepts.mjs assets/demo-depth/concepts.json && node tools/check-concepts.mjs assets/demo-atlas/concepts.json && node tools/check-motion-map.mjs assets/demo-transitions/motion.json && node tools/check-motion-map.mjs assets/demo-atlas/motion.json && node tools/check-atlas.mjs && node tools/check-motion-map.mjs assets/demo-depth/motion.json && node --test tools/check-motion-map.test.mjs && node tools/check-production.mjs assets/demo-gyre/production.json && node tools/check-production.mjs assets/demo-transitions/production.json && node tools/check-production.mjs assets/demo-depth/production.json && node tools/check-production.mjs assets/demo-atlas/production.json && node --check assets/demo-transitions/app.js && node --check assets/demo-atlas/app.mjs && node --check assets/demo-atlas/core.mjs && node --check assets/demo-atlas/story.mjs && node --check assets/demo-atlas/labs/space.mjs && node --check assets/demo-atlas/labs/navigation.mjs && node --check assets/demo-atlas/labs/typography.mjs && node --check assets/demo-atlas/labs/input.mjs && node --check assets/demo-atlas/labs/sequence.mjs && node --check assets/demo-atlas/labs/transitions.mjs && node --check assets/demo-atlas/route.js && node --check assets/demo-depth/app.js && node --check tools/interaction-audit.mjs && node --check tools/runtime.mjs && node --check tools/serve.mjs && node --check tools/audit.mjs && node --check tools/browser-audit.mjs && node --check tools/motion-audit.mjs && node --check tools/surface-audit.mjs && node --check tools/check-production.mjs && node --check tools/check-atlas.mjs && node --check tools/atlas-story-audit.mjs && node --check tools/generate-demo-assets.mjs",
     "assets": "node tools/generate-demo-assets.mjs",
     "serve": "node tools/serve.mjs assets/demo-architecture-v4 8787",
+    "serve:transitions": "node tools/serve.mjs assets/demo-transitions 8797",
+    "serve:depth": "node tools/serve.mjs assets/demo-depth 8798",
+    "serve:atlas": "node tools/serve.mjs assets/demo-atlas 8800",
     "serve:fold": "node tools/serve.mjs assets/demo-fold 8792",
+    "serve:gyre": "node tools/serve.mjs assets/demo-gyre 8796",
     "audit": "node tools/browser-audit.mjs",
     "audit:motion": "node tools/motion-audit.mjs",
-    "audit:surface": "node tools/surface-audit.mjs"
+    "audit:surface": "node tools/surface-audit.mjs",
+    "audit:transitions": "node tools/surface-audit.mjs \"http://127.0.0.1:8797/?motion=on\" \"audit-transitions\" \"assets/demo-transitions/scene.json\"",
+    "audit:depth": "node tools/surface-audit.mjs \"http://127.0.0.1:8798/?motion=on\" \"audit-depth\" \"assets/demo-depth/scene.json\"",
+    "audit:interaction": "node tools/interaction-audit.mjs \"http://127.0.0.1:8798/?motion=on\" \"audit-interaction\" \"assets/demo-depth/interactions.json\"",
+    "audit:atlas": "node tools/atlas-story-audit.mjs \"http://127.0.0.1:8800/?motion=on\" \"audit-atlas\"",
+    "check:atlas": "node tools/check-atlas.mjs",
+    "audit:motion-map": "node tools/check-motion-map.mjs assets/demo-transitions/motion.json",
+    "audit:production": "node tools/check-production.mjs assets/demo-gyre/production.json"
   }
 }

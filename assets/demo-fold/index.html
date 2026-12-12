@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN" data-motion="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d9ff43">
+<meta name="description" content="FOLD 形变实验室：一张可以弯折、回卷的字体海报。原生 WebGL，滚动与指针共同改变三维表面。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9ff43'/%3E%3Cpath d='M13 12h38v12H26v10h20v12H26v14H13Z' fill='%23111111'/%3E%3C/svg%3E">
+<title>FOLD — 形变实验室</title>
+<style>
+:root{--acid:#d9ff43;--ink:#111111;--muted:#4b5429;--line:rgba(17,17,17,.32);--mono:Consolas,"Courier New",monospace;--sans:Arial,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--acid);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+button,a,input{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+::selection{background:var(--ink);color:var(--acid)}
+#top{position:absolute;top:0}
+.skip-link{position:fixed;top:-100px;left:18px;background:var(--ink);color:var(--acid);padding:12px 18px;z-index:20}
+.skip-link:focus{top:12px}
+#stage{height:360svh;position:relative;background:var(--acid)}
+.stage-pin{position:sticky;top:0;height:100svh;min-height:650px;overflow:hidden;background:var(--acid)}
+#glcanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;background:var(--acid)}
+.fallback canvas{width:100%;height:100%;object-fit:contain}
+.fallback[hidden]{display:none}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:3;height:78px;display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--ink);background:var(--acid)}
+.brand{display:flex;align-items:center;gap:18px;padding:0 24px;font-family:Impact,"Arial Black",sans-serif;font-size:35px;letter-spacing:-.02em;line-height:1}
+.brand small{font-family:var(--mono);font-size:9px;letter-spacing:.03em;line-height:1.6;font-weight:400}
+.phase-nav{display:flex;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.phase-nav button{border:0;border-right:1px solid var(--ink);background:transparent;padding:0 25px;font-family:var(--mono);font-size:10px}
+.phase-nav button:last-child{border-right:0}
+.phase-nav button[aria-current="true"]{background:var(--ink);color:var(--acid)}
+.top-actions{display:flex;align-items:center;gap:22px;padding:0 24px}
+.top-actions button{border:0;background:none;padding:10px 0;font-family:var(--mono);font-size:10px;min-height:44px}
+#motion-toggle{display:flex;align-items:center;gap:7px}
+#motion-toggle::before{content:"";width:7px;height:7px;border:1px solid var(--ink);border-radius:50%}
+html[data-motion="on"] #motion-toggle::before{background:var(--ink)}
+.menu-toggle{display:none}
+.scene-caption{position:absolute;z-index:2;left:24px;bottom:28px;max-width:335px;padding:16px 18px 15px;background:var(--acid);border:1px solid var(--ink)}
+.scene-caption p{margin:0}
+#phase-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.04em}
+#phase-title{font-size:25px;font-weight:400;letter-spacing:-.04em;margin:8px 0}
+#phase-description{font-size:12px;line-height:1.85;color:#30391d}
+.scene-tools{position:absolute;right:24px;bottom:28px;z-index:2;display:flex;gap:8px}
+.scene-tools button{border:1px solid var(--ink);background:var(--acid);padding:12px 15px;font-family:var(--mono);font-size:10px;min-height:44px}
+.scene-tools button:hover{background:var(--ink);color:var(--acid)}
+#download-button{background:var(--ink);color:var(--acid)}
+.scroll-cue{position:absolute;left:50%;bottom:33px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:9px;writing-mode:vertical-rl}
+.scroll-cue i{display:block;width:1px;height:38px;background:var(--ink);transform-origin:top}
+html[data-motion="on"] .scroll-cue i{animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.phase-meter{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:4;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.phase-readout{position:absolute;right:25px;top:101px;z-index:2;text-align:right;font-family:var(--mono);font-size:10px;line-height:1.8}
+.phase-readout strong{display:block;font-size:38px;font-weight:400;letter-spacing:-.08em}
+.notes{padding:110px 24px 90px;background:var(--ink);color:var(--acid)}
+.notes-head{display:grid;grid-template-columns:.65fr 1.7fr 1fr;gap:40px;align-items:start}
+.section-index{font-family:var(--mono);font-size:10px;line-height:1.8}
+.notes h2{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(64px,8.4vw,134px);font-weight:400;line-height:.95;letter-spacing:-.025em;margin:0;max-width:7ch}
+.notes-intro{font-size:14px;line-height:2;margin:6px 0 0;max-width:31em;color:#d4e8a6}
+.study-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--acid);margin-top:88px;border:1px solid var(--acid)}
+.study-card{border:0;background:var(--ink);color:var(--acid);padding:27px;text-align:left;position:relative;transition:background .25s,color .25s}
+.study-card:hover{background:#293013}
+.study-card svg{display:block;width:100%;height:185px;margin:0 0 24px;overflow:visible}
+.study-number{font-family:var(--mono);font-size:10px;color:#c2d798}
+.study-card h3{font-size:30px;font-weight:400;letter-spacing:-.045em;margin:11px 0 13px}
+.study-card p{font-size:12px;line-height:1.9;color:#c5d7a1;max-width:29em;margin:0}
+.study-action{display:inline-block;margin-top:27px;padding-bottom:5px;border-bottom:1px solid var(--acid);font-family:var(--mono);font-size:10px}
+.site-footer{background:var(--ink);color:var(--acid);border-top:1px solid #677633;display:flex;justify-content:space-between;gap:24px;padding:25px 24px;font-family:var(--mono);font-size:9px;line-height:1.9}
+.site-footer a{border-bottom:1px solid #677633;padding-bottom:5px}
+.about-dialog{border:1px solid var(--acid);background:var(--ink);color:var(--acid);padding:38px;width:min(540px,calc(100vw - 32px));max-height:88svh}
+.about-dialog::backdrop{background:rgba(17,17,17,.65);backdrop-filter:blur(6px)}
+.about-dialog h2{font-family:Impact,"Arial Black",sans-serif;font-size:55px;font-weight:400;letter-spacing:-.025em;margin:0 0 24px}
+.about-dialog p{font-size:13px;line-height:2;color:#d0e2aa}
+.about-dialog dl{font-family:var(--mono);font-size:10px;line-height:2;border-top:1px solid #677633;padding-top:18px;margin-top:28px}
+.about-dialog dt{color:#a9bd7c}
+.about-dialog dd{margin:0 0 14px}
+#about-close{position:absolute;top:20px;right:22px;background:none;color:var(--acid);border:0;border-bottom:1px solid var(--acid);font-size:11px;padding:7px 0;min-width:44px;min-height:44px}
+html[data-motion="off"] #stage{height:100svh}
+html[data-motion="off"] .stage-pin{position:relative}
+html[data-motion="off"] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(min-width:1800px){.scene-caption{max-width:390px}.scene-caption #phase-title{font-size:29px}}
+@media(max-width:1050px){
+  .brand small{display:none}.phase-nav button{padding:0 17px}.top-actions{gap:17px;padding:0 19px}
+  .scene-caption{max-width:300px}.scroll-cue{display:none}.notes-head{grid-template-columns:.4fr 1.6fr 1fr;gap:25px}
+}
+@media(max-width:760px){
+  .topbar{height:68px}.brand{font-size:30px;padding:0 18px}.phase-nav{position:absolute;top:68px;left:0;right:0;height:44px;border-right:0;border-bottom:1px solid var(--ink);background:var(--acid)}
+  .phase-nav button{flex:1;padding:0 8px;font-size:9px}.top-actions{padding:0 18px;gap:17px}.top-actions button{font-size:9px}
+  .phase-readout{top:128px;right:18px;font-size:8px}.phase-readout strong{font-size:27px}
+  .scene-caption{left:18px;bottom:77px;max-width:270px;padding:12px 14px}.scene-caption #phase-title{font-size:21px;margin:6px 0}#phase-description{font-size:11px}#phase-kicker{font-size:8px}
+  .scene-tools{right:18px;bottom:22px;left:18px;justify-content:flex-end}.scene-tools button{font-size:9px;padding:10px 12px}
+  .notes{padding:75px 18px 60px}.notes-head{grid-template-columns:1fr;gap:25px}.notes h2{font-size:75px;max-width:7ch}.notes-intro{font-size:13px;max-width:33em}
+  .study-list{grid-template-columns:1fr;margin-top:52px}.study-card{padding:23px}.study-card svg{height:140px;max-width:330px}.study-card h3{font-size:27px}.site-footer{padding:22px 18px;flex-direction:column;gap:15px}
+}
+@media(max-width:420px){.top-actions{gap:13px}.brand{padding-left:15px}.top-actions{padding-right:15px}.notes h2{font-size:65px}}
+</style>
+</head>
+<body>
+<a id="top" href="#stage" aria-label="回到形变实验起点"></a>
+<a class="skip-link" href="#notes">跳过动效，阅读实验说明</a>
+<main>
+  <section id="stage" aria-label="可交互的三维折叠页面">
+    <div class="stage-pin">
+      <canvas id="glcanvas" role="img" aria-label="一张带有 FOLD 字样的三维网格海报。移动指针压弯表面，滚动使其折叠和回卷。"></canvas>
+      <div class="fallback" id="fallback" hidden></div>
+      <header class="topbar">
+        <a class="brand" href="#stage">FOLD<small>形变实验室<br>FORM IS A VERB.</small></a>
+        <nav class="phase-nav" aria-label="选择形变阶段">
+          <button data-phase="0" aria-current="true">01 / 平面</button>
+          <button data-phase="0.52" aria-current="false">02 / 折叠</button>
+          <button data-phase="1" aria-current="false">03 / 回卷</button>
+        </nav>
+        <div class="top-actions"><button id="about-button">ABOUT</button><button id="motion-toggle" aria-pressed="false">MOTION OFF</button></div>
+      </header>
+      <div class="phase-readout"><span>DEFORMATION</span><strong id="phase-number">000</strong><span>% / SURFACE 01</span></div>
+      <div class="scene-caption" aria-live="polite"><p id="phase-kicker">01 / PLANE</p><p id="phase-title">平面，只是开始。</p><p id="phase-description">移动指针，给这张海报一点压力。向下滚动，看看它如何获得厚度。</p></div>
+      <div class="scene-tools"><button id="reset-button">RESET ↺</button><button id="download-button">SAVE FRAME ↗</button></div>
+      <div class="scroll-cue" aria-hidden="true"><span>SCROLL TO FOLD</span><i></i></div>
+      <div class="phase-meter" id="phase-meter"></div>
+    </div>
+  </section>
+
+  <section class="notes" id="notes" aria-labelledby="notes-title">
+    <div class="notes-head"><div class="section-index">01 / MATERIAL STUDIES</div><h2 id="notes-title">A PAGE IS NEVER JUST A PAGE.</h2><p class="notes-intro">我们习惯把网页当成一张静止的纸。但如果它可以弯折呢？这个实验只使用一张共享网格：文字、辅助线和色彩都属于它。没有图片替换，也没有各自动作的碎片。</p></div>
+    <div class="study-list">
+      <button class="study-card" data-study="0.12">
+        <svg viewBox="0 0 360 180" fill="none" aria-hidden="true"><g stroke="currentColor" opacity=".6"><path d="M48 40H312V140H48Z"/><path d="M48 65H312M48 90H312M48 115H312M92 40V140M136 40V140M180 40V140M224 40V140M268 40V140"/></g><path d="M45 145H315" stroke="currentColor" stroke-width="3"/></svg>
+        <span class="study-number">01 / PLANE</span><h3>先是一张平面。</h3><p>网格和字形共享一套坐标。静止时，它是一张完整的海报，而不是等待播放的视频封面。</p><span class="study-action">回到平面 ↗</span>
+      </button>
+      <button class="study-card" data-study="0.52">
+        <svg viewBox="0 0 360 180" fill="none" aria-hidden="true"><g stroke="currentColor" opacity=".75"><path d="M40 125L110 45L180 125L250 45L320 125"/><path d="M40 145L110 65L180 145L250 65L320 145M40 105L110 25L180 105L250 25L320 105"/><path d="M70 90V160M110 45V125M145 90V160M180 45V125M215 90V160M250 45V125M285 90V160" opacity=".4"/></g></svg>
+        <span class="study-number">02 / CREASE</span><h3>然后，出现折痕。</h3><p>连续的顶点形成折面，字体跟随表面一起弯折。你能看到空间如何进入一张页面。</p><span class="study-action">观察折痕 ↗</span>
+      </button>
+      <button class="study-card" data-study="1">
+        <svg viewBox="0 0 360 180" fill="none" aria-hidden="true"><g stroke="currentColor" opacity=".75"><ellipse cx="180" cy="90" rx="70" ry="75"/><ellipse cx="180" cy="90" rx="42" ry="75"/><path d="M110 90H250M110 60H250M110 120H250M180 15V165M146 20V160M214 20V160" opacity=".5"/><path d="M70 90C70 35 290 35 290 90S70 145 70 90Z"/></g></svg>
+        <span class="study-number">03 / ROLL</span><h3>最后，成为空间。</h3><p>平面回卷，但没有丢失原来的内容。阅读方向改变，材料仍然完整，回滚可以重新展开。</p><span class="study-action">进入回卷 ↗</span>
+      </button>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><span>FOLD / ORIGINAL PROCEDURAL STUDY / 2026<br>原生 WebGL · 无图片 · 无外部依赖</span><a href="#stage">再折一次 ↗</a></footer>
+<dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title">
+  <button id="about-close" aria-label="关闭实验说明">关闭 ×</button>
+  <h2 id="about-title">FORM IS A VERB.</h2>
+  <p>FOLD 是一个关于“页面物性”的实验。它把海报的文字和网格画进同一张纹理，再把纹理贴到一张真正的三维网格上。滚动不是翻页，而是在连续改变它的几何形状。</p>
+  <p>指针决定局部弯曲的位置；滚动决定整张表面的折叠程度。SAVE FRAME 会把当前这一帧保存成真实 PNG。这里的所有图形均由代码生成。</p>
+  <dl><dt>INPUT</dt><dd>指针 / 滚动 / 阶段按钮</dd><dt>FALLBACK</dt><dd>无 WebGL 时显示静态海报。关闭动效后，三个阶段仍可即时切换，说明与导出保持可用。</dd><dt>REFERENCE PRINCIPLE</dt><dd>只借鉴“整页共享动态系统”的方法，不使用参考站的配色、字形、素材或源代码。</dd></dl>
+</dialog>
+<script>
+const root = document.documentElement;
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('glcanvas');
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+const motionParam = new URLSearchParams(location.search).get('motion');
+let motionOn = motionParam === 'on' || (motionParam !== 'off' && !motionQuery.matches);
+let phase = 0;
+let targetPhase = 0;
+let frame = 0;
+let lastTime = 0;
+let elapsed = 0;
+let stageVisible = true;
+const pointer = {x:.5,y:.5,strength:0,targetX:.5,targetY:.5,targetStrength:0};
+const captions = [
+  {at:0,kicker:'01 / PLANE',title:'平面，只是开始。',description:'移动指针，给这张海报一点压力。向下滚动，看看它如何获得厚度。'},
+  {at:.36,kicker:'02 / CREASE',title:'平面，开始有了骨头。',description:'折痕不是图片切换。文字和网格仍然属于同一张表面，只是空间关系改变了。'},
+  {at:.76,kicker:'03 / ROLL',title:'阅读，换了一个方向。',description:'海报回卷成空间结构。再向上滚动，它还会沿同一条路径重新展开。'}
+];
+const clamp = value => Math.max(0,Math.min(1,value));
+const poster = document.createElement('canvas');
+poster.width = 2048;
+poster.height = 1280;
+const pctx = poster.getContext('2d');
+function makePoster(){
+  pctx.fillStyle = '#d9ff43';
+  pctx.fillRect(0,0,2048,1280);
+  pctx.strokeStyle = 'rgba(17,17,17,.18)';
+  pctx.lineWidth = 1.5;
+  for(let x=64;x<2048;x+=128){pctx.beginPath();pctx.moveTo(x,0);pctx.lineTo(x,1280);pctx.stroke();}
+  for(let y=64;y<1280;y+=128){pctx.beginPath();pctx.moveTo(0,y);pctx.lineTo(2048,y);pctx.stroke();}
+  pctx.strokeStyle = '#111111';
+  pctx.lineWidth = 2;
+  pctx.strokeRect(34,34,1980,1212);
+  pctx.fillStyle = '#111111';
+  pctx.font = '24px Consolas,monospace';
+  pctx.fillText('FOLD / MATERIAL RESEARCH',70,103);
+  pctx.textAlign = 'right';
+  pctx.fillText('VOL. 01 — 2026',1970,103);
+  pctx.textAlign = 'left';
+  pctx.font = '26px Arial,"Microsoft YaHei",sans-serif';
+  pctx.fillText('一个关于平面、空间与动作的实验。',70,260);
+  pctx.font = '22px Consolas,monospace';
+  pctx.fillText('THIS PAGE HAS A BODY.',70,308);
+  pctx.font = '900 560px Impact,"Arial Black",sans-serif';
+  const width = pctx.measureText('FOLD').width;
+  pctx.save();
+  pctx.translate(64,1000);
+  pctx.scale(1918/width,1);
+  pctx.fillText('FOLD',0,0);
+  pctx.restore();
+  pctx.lineWidth = 2;
+  pctx.beginPath();pctx.moveTo(64,1075);pctx.lineTo(1984,1075);pctx.stroke();
+  pctx.font = '23px Arial,"Microsoft YaHei",sans-serif';
+  pctx.fillText('形态不是结果，是一个动作。',70,1152);
+  pctx.textAlign = 'right';
+  pctx.font = '22px Consolas,monospace';
+  pctx.fillText('PLANE → CREASE → ROLL',1970,1152);
+  pctx.textAlign = 'left';
+  pctx.font = '17px Consolas,monospace';
+  pctx.fillText('ORIGINAL PROCEDURAL GRAPHICS / NO IMAGE ASSETS',70,1210);
+}
+makePoster();
+let gl = null;
+let program = null;
+let uniforms = {};
+let indexCount = 0;
+const vertexSource = `
+precision highp float;
+attribute vec2 aUV;
+uniform float uPhase;
+uniform float uTime;
+uniform float uAspect;
+uniform float uZoom;
+uniform float uPortrait;
+uniform float uPointerStrength;
+uniform vec2 uPointer;
+varying vec2 vUV;
+varying float vLight;
+vec3 surface(vec2 uv){
+  vec3 p=vec3((uv.x-.5)*11.,(.5-uv.y)*7.*uPortrait,0.);
+  float fold=smoothstep(.04,.58,uPhase);
+  float curl=smoothstep(.48,1.,uPhase);
+  p.z+=sin(uv.x*18.849555+.35)*1.08*fold;
+  p.x*=1.-.1*fold;
+  p.z+=sin(uv.y*6.283185)*.18*fold;
+  float angle=(uv.x-.5)*6.283185*curl;
+  vec3 rolled;
+  rolled.x=mix(p.x,sin(angle)*1.75,curl);
+  rolled.z=mix(p.z,(1.-cos(angle))*1.75,curl);
+  rolled.y=p.y;
+  p=rolled;
+  float twist=curl*(uv.y-.5)*.85;
+  p.xz=mat2(cos(twist),-sin(twist),sin(twist),cos(twist))*p.xz;
+  float turn=uPhase*-.56;
+  p.xz=mat2(cos(turn),-sin(turn),sin(turn),cos(turn))*p.xz;
+  float tilt=-.07+uPhase*.15;
+  p.yz=mat2(cos(tilt),-sin(tilt),sin(tilt),cos(tilt))*p.yz;
+  float d=distance(uv,uPointer);
+  float influence=exp(-d*d*22.)*uPointerStrength;
+  p.z+=influence*(1.35+.35*sin(d*24.-uTime*1.4));
+  return p;
+}
+void main(){
+  vec3 p=surface(aUV);
+  vec3 dx=surface(aUV+vec2(.002,0.))-p;
+  vec3 dy=surface(aUV+vec2(0.,.002))-p;
+  vec3 normal=normalize(cross(dx,dy));
+  vLight=.72+.28*abs(dot(normal,normalize(vec3(.2,.65,1.))));
+  float depth=9.-p.z;
+  vec2 projected=p.xy*2.48*uZoom/depth;
+  projected.x/=uAspect;
+  gl_Position=vec4(projected,p.z/30.,1.);
+  vUV=aUV;
+}`;
+const fragmentSource = `
+precision highp float;
+uniform sampler2D uTexture;
+varying vec2 vUV;
+varying float vLight;
+void main(){
+  vec4 color=texture2D(uTexture,vUV);
+  float side=gl_FrontFacing?1.:.63;
+  gl_FragColor=vec4(color.rgb*vLight*side,1.);
+}`;
+function compile(type,source){
+  const shader=gl.createShader(type);
+  gl.shaderSource(shader,source);
+  gl.compileShader(shader);
+  if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+  return shader;
+}
+function showFallback(){
+  document.getElementById('fallback').append(poster);
+  document.getElementById('fallback').hidden = false;
+  canvas.hidden = true;
+}
+function initGL(){
+  gl = canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:true});
+  if(!gl){showFallback();return;}
+  try{
+    program=gl.createProgram();
+    gl.attachShader(program,compile(gl.VERTEX_SHADER,vertexSource));
+    gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragmentSource));
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    for(const name of ['uPhase','uTime','uAspect','uZoom','uPortrait','uPointerStrength','uPointer','uTexture']) uniforms[name]=gl.getUniformLocation(program,name);
+    const nx=72,ny=48;
+    const vertices=[];
+    const indices=[];
+    for(let y=0;y<=ny;y++) for(let x=0;x<=nx;x++) vertices.push(x/nx,y/ny);
+    for(let y=0;y<ny;y++) for(let x=0;x<nx;x++){
+      const a=y*(nx+1)+x,b=a+1,c=a+nx+1,d=c+1;
+      indices.push(a,c,b,b,c,d);
+    }
+    indexCount=indices.length;
+    const buffer=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+    const location=gl.getAttribLocation(program,'aUV');
+    gl.enableVertexAttribArray(location);
+    gl.vertexAttribPointer(location,2,gl.FLOAT,false,0,0);
+    const indexBuffer=gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+    const texture=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,texture);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,poster);
+    gl.uniform1i(uniforms.uTexture,0);
+    gl.enable(gl.DEPTH_TEST);
+    gl.disable(gl.CULL_FACE);
+  }catch(error){showFallback();}
+}
+initGL();
+canvas.addEventListener('webglcontextlost',event=>{
+  event.preventDefault();
+  if(frame) cancelAnimationFrame(frame);
+  frame=0;
+  program=null;
+});
+canvas.addEventListener('webglcontextrestored',()=>{initGL();resize();requestRender();});
+function resize(){
+  if(!gl || !program) return;
+  const ratio=Math.min(devicePixelRatio||1,1.35);
+  canvas.width=Math.round(innerWidth*ratio);
+  canvas.height=Math.round(innerHeight*ratio);
+  gl.viewport(0,0,canvas.width,canvas.height);
+  requestRender();
+}
+function render(){
+  if(!gl || !program || gl.isContextLost()) return;
+  const aspect=innerWidth/innerHeight;
+  gl.clearColor(.85098,1,.26274,1);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(uniforms.uPhase,phase);
+  gl.uniform1f(uniforms.uTime,elapsed);
+  gl.uniform1f(uniforms.uAspect,aspect);
+  gl.uniform1f(uniforms.uZoom,Math.min(1,aspect/1.6));
+  gl.uniform1f(uniforms.uPortrait,innerWidth<760?Math.min(1.9,1.1/aspect):1);
+  gl.uniform1f(uniforms.uPointerStrength,pointer.strength);
+  gl.uniform2f(uniforms.uPointer,pointer.x,pointer.y);
+  gl.drawElements(gl.TRIANGLES,indexCount,gl.UNSIGNED_SHORT,0);
+}
+function animate(now){
+  frame=0;
+  if(!motionOn || !stageVisible || document.hidden) return;
+  const dt=lastTime?Math.min(64,now-lastTime):16;
+  lastTime=now;
+  elapsed+=dt/1000;
+  const damping=1-Math.exp(-dt/105);
+  phase+=(targetPhase-phase)*damping;
+  if(Math.abs(targetPhase-phase)<.0004) phase=targetPhase;
+  pointer.x+=(pointer.targetX-pointer.x)*damping;
+  pointer.y+=(pointer.targetY-pointer.y)*damping;
+  pointer.strength+=(pointer.targetStrength-pointer.strength)*damping;
+  if(Math.abs(pointer.targetStrength-pointer.strength)<.001) pointer.strength=pointer.targetStrength;
+  render();
+  updateCaption();
+  if(Math.abs(targetPhase-phase)>.0001 || Math.abs(pointer.targetStrength-pointer.strength)>.0001 || pointer.strength>.001) frame=requestAnimationFrame(animate);
+}
+function requestRender(){
+  if(frame){cancelAnimationFrame(frame);frame=0;}
+  lastTime=0;
+  if(motionOn && stageVisible && !document.hidden) frame=requestAnimationFrame(animate);
+  else {phase=targetPhase;pointer.strength=pointer.targetStrength;render();updateCaption();}
+}
+function readScroll(){
+  const range=Math.max(1,stage.offsetHeight-innerHeight);
+  targetPhase=clamp((scrollY-stage.offsetTop)/range);
+  requestRender();
+}
+function updateCaption(){
+  const index=phase>=.76?2:phase>=.36?1:0;
+  const caption=captions[index];
+  document.getElementById('phase-kicker').textContent=caption.kicker;
+  document.getElementById('phase-title').textContent=caption.title;
+  document.getElementById('phase-description').textContent=caption.description;
+  document.getElementById('phase-number').textContent=String(Math.round(phase*100)).padStart(3,'0');
+  document.getElementById('phase-meter').style.transform=`scaleX(${phase})`;
+  document.querySelectorAll('[data-phase]').forEach(button=>button.setAttribute('aria-current',String(Number(button.dataset.phase)===[0,.52,1][index])));
+}
+function goPhase(value){
+  const range=Math.max(1,stage.offsetHeight-innerHeight);
+  targetPhase=value;
+  if(motionOn){scrollTo({top:stage.offsetTop+range*value,behavior:'instant'});requestRender();}
+  else {phase=value;scrollTo({top:0,behavior:'instant'});requestRender();}
+}
+document.querySelectorAll('[data-phase]').forEach(button=>button.addEventListener('click',()=>goPhase(Number(button.dataset.phase))));
+document.querySelectorAll('[data-study]').forEach(button=>button.addEventListener('click',()=>goPhase(Number(button.dataset.study))));
+document.getElementById('reset-button').addEventListener('click',()=>{pointer.targetStrength=0;goPhase(0);});
+canvas.addEventListener('pointermove',event=>{
+  if(!motionOn || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  pointer.targetX=event.clientX/innerWidth;
+  pointer.targetY=event.clientY/innerHeight;
+  pointer.targetStrength=1;
+  requestRender();
+});
+canvas.addEventListener('pointerleave',()=>{pointer.targetStrength=0;requestRender();});
+canvas.addEventListener('pointerdown',event=>{
+  pointer.targetX=event.clientX/innerWidth;
+  pointer.targetY=event.clientY/innerHeight;
+  pointer.targetStrength=1.45;
+  requestRender();
+});
+canvas.addEventListener('pointerup',()=>{if(matchMedia('(pointer:coarse)').matches) pointer.targetStrength=0;requestRender();});
+const motionButton=document.getElementById('motion-toggle');
+function setMotion(on){
+  motionOn=on;
+  root.dataset.motion=on?'on':'off';
+  motionButton.textContent=on?'MOTION ON':'MOTION OFF';
+  motionButton.setAttribute('aria-pressed',String(on));
+  const url=new URL(location.href);
+  url.searchParams.set('motion',on?'on':'off');
+  history.replaceState(null,'',url);
+  if(!on){phase=targetPhase;pointer.targetStrength=0;}
+  readScroll();
+}
+motionButton.addEventListener('click',()=>setMotion(!motionOn));
+motionQuery.addEventListener('change',event=>{if(!new URLSearchParams(location.search).has('motion'))setMotion(!event.matches);});
+document.getElementById('about-button').addEventListener('click',()=>document.getElementById('about-dialog').showModal());
+document.getElementById('about-close').addEventListener('click',()=>document.getElementById('about-dialog').close());
+document.getElementById('about-dialog').addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close();});
+document.getElementById('download-button').addEventListener('click',()=>{
+  render();
+  const link=document.createElement('a');
+  link.download=`fold-frame-${Math.round(phase*100)}.png`;
+  link.href=(gl && program?canvas:poster).toDataURL('image/png');
+  link.click();
+});
+new IntersectionObserver(entries=>{stageVisible=entries[0].isIntersecting;requestRender();},{rootMargin:'80px'}).observe(stage);
+document.addEventListener('visibilitychange',requestRender);
+addEventListener('resize',resize);
+addEventListener('scroll',()=>{if(motionOn)readScroll();},{passive:true});
+setMotion(motionOn);
+resize();
+updateCaption();
+</script>
+</body>
+</html>

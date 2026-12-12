@@ -1,0 +1,21 @@
+{
+  "surface": true,
+  "stage": "#stage",
+  "canvas": "#glcanvas",
+  "phaseReadout": "#phase-number",
+  "meter": "#phase-meter",
+  "reducedScroll": true,
+  "contextRestore": true,
+  "phases": [
+    {"selector": "[data-phase=\"0\"]", "readout": "000"},
+    {"selector": "[data-phase=\"0.52\"]", "readout": "052"},
+    {"selector": "[data-phase=\"1\"]", "readout": "100"}
+  ],
+  "pointerPoints": [[600,400],[645,420],[690,440],[720,465],[750,480],[770,490]],
+  "about": {
+    "open": "#about-button",
+    "dialog": "#about-dialog",
+    "close": "#about-close"
+  },
+  "mobile": {"width": 390, "height": 844, "deviceScaleFactor": 2}
+}

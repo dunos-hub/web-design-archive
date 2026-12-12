@@ -1,0 +1,82 @@
+{
+  "mode": "signature",
+  "projectType": "experiment",
+  "brief": "FOLD 形变实验室：为喜欢实验网页的人，以会折叠的页面传达物性、空间与操作感。字体、网格与边框共享一张三维曲面，不使用照片、第三方素材或运行时依赖。",
+  "selected": "页即材料",
+  "decision": "先证明共享网格在平面、折叠与回卷之间的连续性，再扩展导航和作品导出。",
+  "concepts": [
+    {
+      "name": "页即材料",
+      "metaphor": "把整张网页当作一片可以弯折、扭转和回卷的材料。",
+      "contentReason": "折叠主题的核心是同一表面的几何变化，而不是元素各自动一遍。",
+      "signature": {
+        "protagonist": "一张可以折叠的字体海报",
+        "sharedState": "0 平面 → 0.52 折叠 → 1 回卷",
+        "geometry": "同一网格顶点连续弯折，法线与光照随表面变化",
+        "typography": "FOLD 是表面纹理的一部分，随网格一起变形",
+        "input": "滚动控制整体形变，指针位置决定局部压弯",
+        "keyFrames": ["完整平面海报", "连续折面与弯曲字形", "保持纹理连续的空间纸卷"]
+      },
+      "driver": ["pointer", "scroll", "button"],
+      "states": [
+        {"name": "平面海报", "visual": "完整字形与网格共同铺满一张平面。"},
+        {"name": "手风琴折", "visual": "同一表面形成多个折面，文字随几何弯折。"},
+        {"name": "空间回卷", "visual": "平面卷成纸筒，字形沿曲面连续转向。"}
+      ],
+      "continuity": "网格顶点、纹理和文字始终属于同一张表面，不能切换图片冒充变形。",
+      "surprise": "看似普通的二维标题实际上存在于可进入的三维空间。",
+      "inputResponse": "指针位置决定局部弯曲，滚动决定整张表面的折叠程度。",
+      "fallback": "WebGL 不可用时显示完整静态海报；减少动态时停止连续渲染并保留阶段按钮。",
+      "performance": "单张索引网格，原生 WebGL，限制像素比，离屏停止绘制。",
+      "scores": {"relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 2, "input": 2, "feasibility": 2}
+    },
+    {
+      "name": "字形骨骼",
+      "metaphor": "每个字母都是一根可以脱离版面的骨架。",
+      "contentReason": "折叠不仅改变纸张，也改变阅读顺序和空间位置。",
+      "signature": {
+        "protagonist": "四个具有空间骨架的字母",
+        "sharedState": "字母间距和绕轴角度由同一进度控制",
+        "geometry": "字母从平面排列变成有前后关系的空间支架",
+        "typography": "每个字母保持独立身份，同时成为结构的一部分",
+        "input": "滚动或键盘调整字母的距离与角度",
+        "keyFrames": ["完整 FOLD 单词", "字母开始分离", "具有阅读顺序的字母支架"]
+      },
+      "driver": ["scroll", "keyboard"],
+      "states": [
+        {"name": "完整单词", "visual": "FOLD 保持正常阅读。"},
+        {"name": "字母支架", "visual": "四个字母分离并围绕同一轴形成支架。"}
+      ],
+      "continuity": "四个字母的身份和相对顺序始终保留。",
+      "surprise": "标题从阅读对象变成空间结构。",
+      "inputResponse": "滚动控制字母之间的距离和转角，键盘切换阶段。",
+      "fallback": "字母以二维有序列表呈现。",
+      "performance": "四个 DOM 元素的变换，无大图。",
+      "scores": {"relevance": 2, "distinctiveness": 1, "clarity": 1, "continuity": 2, "input": 1, "feasibility": 2}
+    },
+    {
+      "name": "图层剖面",
+      "metaphor": "把页面切成许多平行薄片，再逐层展开。",
+      "contentReason": "折叠可以把隐藏在平面里的层次暴露出来。",
+      "signature": {
+        "protagonist": "一组有厚度的页面薄片",
+        "sharedState": "层间距离和观察角度共享同一剖面进度",
+        "geometry": "平行图层从重合位置展开为空间剖面",
+        "typography": "每一层保留自己的编号与局部文字",
+        "input": "滚动控制层间距离，指针调整观察角度",
+        "keyFrames": ["闭合的完整海报", "出现间距的薄片", "能够辨认正反面的空间剖面"]
+      },
+      "driver": ["scroll", "pointer"],
+      "states": [
+        {"name": "闭合平面", "visual": "多层内容对齐为完整海报。"},
+        {"name": "展开剖面", "visual": "薄片沿深度打开，露出背面与层间关系。"}
+      ],
+      "continuity": "每层始终保留同一编号与局部纹理。",
+      "surprise": "最薄的页面也有可以观察的厚度。",
+      "inputResponse": "滚动控制层间距离，指针调整观察角度。",
+      "fallback": "每层作为独立图文卡片排列。",
+      "performance": "限制层数，只更新变换属性。",
+      "scores": {"relevance": 2, "distinctiveness": 2, "clarity": 2, "continuity": 1, "input": 1, "feasibility": 2}
+    }
+  ]
+}
